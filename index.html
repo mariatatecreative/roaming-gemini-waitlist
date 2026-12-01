@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Roaming Gemini | Join the High Flyers</title>
+<meta name="description" content="Roamee turns your laptop into a three-screen workspace, anywhere. Join the High Flyers waitlist for a launch-only discount and first access.">
+<meta property="og:title" content="Roaming Gemini | For the productive girlies">
+<meta property="og:description" content="Join the High Flyers waitlist: a launch-only discount and first access to Roamee.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#CE2E1F">
+<link rel="icon" href="assets/img/star-cream.svg" type="image/svg+xml">
+<style>
+/* ROUGH FIRST PASS: direction for EC, not final. Fonts: Helvetica is a placeholder for EC to license. */
+@font-face{font-family:"Big Sexy Sans";src:url(assets/fonts/BigSexySansRegular.woff2) format("woff2"),url(assets/fonts/BigSexySansRegular.woff) format("woff");font-display:swap}
+@font-face{font-family:"Pixelify Sans";src:url(assets/fonts/PixelifySans-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+:root{
+  --cherry:#CE2E1F;--cream:#F3E8DD;--maroon:#44100E;--bubblegum:#E982B6;--black:#1E1E1E;
+  --soft-cream:#FAF4EE;--blush:#F6CDE2;--deep-cherry:#671710;--berry:#964962;--raspberry:#B86084;
+  --display:"Big Sexy Sans",Impact,"Arial Black",sans-serif;
+  --body:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --pixel:"Pixelify Sans","Courier New",monospace;
+  --gutter:clamp(16px,4vw,48px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--soft-cream);color:var(--maroon);font-family:var(--body);font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+img,svg{max-width:100%;display:block}
+a{color:inherit}
+.display{font-family:var(--display);text-transform:uppercase;line-height:.86;letter-spacing:.005em;font-weight:400;margin:0}
+.wrap{max-width:1200px;margin:0 auto;padding:0 var(--gutter)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;font:700 1rem/1 var(--body);letter-spacing:.02em;border:0;border-radius:999px;padding:1.05em 1.8em;cursor:pointer;text-decoration:none;transition:transform .15s ease,box-shadow .15s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,input:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--bubblegum);outline-offset:3px}
+.btn-maroon{background:var(--maroon);color:var(--bubblegum)}
+.btn-cream{background:var(--cream);color:var(--maroon)}
+.pill{display:inline-block;font-family:var(--pixel);font-weight:700;border-radius:999px;padding:.45em 1.1em;font-size:1.05rem;letter-spacing:.01em}
+.star{position:absolute;pointer-events:none}
+.visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- NAV ---------- */
+.nav{position:absolute;inset:0 0 auto 0;z-index:5;display:flex;justify-content:space-between;align-items:center;padding:20px var(--gutter)}
+.nav img{height:30px;width:auto}
+.nav .btn{padding:.8em 1.3em;font-size:.9rem;white-space:nowrap}
+@media (max-width:480px){.nav img{height:22px}}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;min-height:100svh;background:var(--cherry);color:var(--cream);overflow:hidden;display:flex;align-items:flex-end}
+.hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%}
+.hero-placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.hero-placeholder .ph-label{position:relative;z-index:1;margin-top:-18vh;border:2px dashed var(--blush);color:var(--cream);border-radius:16px;padding:14px 18px;font-weight:700;font-size:.85rem;text-align:center;max-width:260px}
+.hero.has-photo .hero-placeholder{display:none}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(68,16,14,.0) 35%,rgba(68,16,14,.78) 100%);pointer-events:none}
+.hero-inner{position:relative;z-index:2;width:100%;padding:110px var(--gutter) clamp(28px,6vh,64px)}
+.hero h1{font-size:clamp(38px,11.2vw,200px);color:var(--cream);max-width:11ch}
+.hero .pill{background:var(--maroon);color:var(--bubblegum);margin-bottom:18px;transform:rotate(-3deg)}
+.hero-sub{max-width:34ch;font-size:clamp(20px,1.7vw,22px);margin:18px 0 24px;color:var(--cream);font-weight:700}
+.hero-cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.hero-cta small{font-weight:700;font-size:1.2rem;color:var(--cream)}
+
+/* ---------- HIGH FLYERS ---------- */
+.flyers{background:var(--soft-cream);padding:clamp(64px,10vw,120px) 0;position:relative;overflow:hidden}
+.flyers .eyebrow{font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem;color:var(--berry)}
+.flyers h2{font-size:clamp(48px,8vw,110px);margin:.15em 0 .3em}
+.flyers .lede{max-width:46ch;font-size:1.1rem}
+.perks{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin:40px 0 48px}
+.perk{background:var(--cream);border-radius:22px;padding:26px 24px;position:relative}
+.perk .num{font-family:var(--display);font-size:56px;line-height:.8;color:var(--maroon)}
+.perk h3{font-size:1.15rem;margin:.6em 0 .3em}
+.perk p{margin:0}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;border:2px dashed var(--maroon);border-radius:22px;overflow:hidden}
+.step{padding:22px 24px;border-right:2px dashed var(--maroon)}
+.step:last-child{border-right:0}
+.step b{display:block;font-family:var(--display);font-size:30px;line-height:.9;margin-bottom:6px}
+@media (max-width:700px){.step{border-right:0;border-bottom:2px dashed var(--maroon)}.step:last-child{border-bottom:0}}
+.flyers .cta-row{margin-top:36px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+
+/* ---------- ROAMEE ---------- */
+.roamee{background:var(--maroon);color:var(--bubblegum);padding:clamp(64px,10vw,120px) 0;overflow:hidden}
+.roamee h2{font-size:clamp(48px,8vw,110px);color:var(--bubblegum)}
+.roamee .lede{max-width:50ch;font-size:1.1rem;margin:18px 0 0}
+.roamee .hint{font-weight:700;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;margin-top:28px;color:var(--bubblegum);opacity:.85}
+.stage{position:relative;margin:20px auto 0;max-width:1100px;aspect-ratio:16/10;border-radius:22px;overflow:hidden}
+.stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--maroon)}
+@media (max-width:700px){.stage{aspect-ratio:4/5}}
+@media (prefers-reduced-motion:reduce){.btn:hover{transform:none}html{scroll-behavior:auto}}
+.spec-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:40px 0 0;padding:0;list-style:none}
+.spec-list li{border-top:2px solid var(--bubblegum);padding-top:12px}
+.spec-list b{display:block;font-family:var(--display);font-size:34px;line-height:.9;font-weight:400}
+
+/* ---------- FAQ ---------- */
+.faq{background:var(--cream);color:var(--maroon);padding:clamp(64px,10vw,120px) 0}
+.faq h2{font-size:clamp(48px,8vw,110px);margin-bottom:.4em}
+.faq-list{max-width:820px}
+details{border-top:2px solid var(--maroon)}
+details:last-child{border-bottom:2px solid var(--maroon)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:20px 0;font-weight:700;font-size:1.15rem}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--display);font-size:40px;line-height:.6;transition:transform .2s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0 0 22px;max-width:62ch}
+
+/* ---------- FINAL CTA + FOOTER ---------- */
+.final{background:var(--cherry);color:var(--cream);text-align:center;padding:clamp(72px,11vw,140px) 0;position:relative;overflow:hidden}
+.final h2{font-size:clamp(56px,10vw,150px);position:relative;z-index:1}
+.final p{position:relative;z-index:1;font-weight:700;font-size:1.3rem;margin:18px auto 28px;max-width:34ch}
+.final .btn{position:relative;z-index:1}
+footer{background:var(--maroon);color:var(--bubblegum);padding:48px 0 36px;font-size:.9rem}
+footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px;align-items:flex-end}
+footer img{width:180px;height:auto}
+footer nav{display:flex;gap:18px;font-weight:700}
+footer .fine{margin-top:28px;opacity:.85;font-size:.8rem}
+
+/* ---------- MODAL (sign-up + survey) ---------- */
+.overlay{position:fixed;inset:0;z-index:50;background:rgba(30,30,30,.6);display:none;align-items:center;justify-content:center;padding:16px}
+.overlay.open{display:flex}
+.modal{position:relative;width:100%;max-width:520px;max-height:calc(100svh - 32px);overflow:auto;background:var(--soft-cream);color:var(--maroon);border-radius:26px;padding:34px 28px 28px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
+.modal .close{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:0;background:var(--cream);color:var(--maroon);font-size:22px;cursor:pointer}
+.modal h3{font-family:var(--display);font-weight:400;font-size:clamp(40px,9vw,58px);line-height:.88;margin:0 0 10px;text-transform:uppercase}
+.modal p{margin:0 0 18px}
+.field{margin-bottom:12px}
+.field label{display:block;font-weight:700;font-size:.85rem;margin-bottom:6px}
+.field input,.field textarea{width:100%;font:inherit;color:var(--maroon);background:#fff;border:2px solid var(--maroon);border-radius:14px;padding:13px 14px}
+.field textarea{min-height:84px;resize:vertical}
+.modal .btn{width:100%;margin-top:6px}
+.consent{font-size:.78rem;margin-top:12px;color:var(--maroon)}
+.err{color:var(--deep-cherry);font-weight:700;font-size:.9rem;min-height:1.2em;margin-top:8px}
+.progress{display:flex;gap:6px;margin:0 48px 18px 0}
+.progress i{flex:1;height:6px;border-radius:6px;background:var(--cream)}
+.progress i.on{background:var(--maroon)}
+.q h4{font-size:1.25rem;margin:0 0 4px}
+.q .help{font-size:.88rem;margin-bottom:14px;color:var(--berry)}
+.opts{display:grid;gap:8px}
+.opt{display:flex;align-items:center;gap:10px;border:2px solid var(--maroon);border-radius:14px;padding:12px 14px;cursor:pointer;font-weight:700;background:#fff}
+.opt input{accent-color:var(--maroon);width:18px;height:18px;margin:0}
+.opt:has(input:checked){background:var(--maroon);color:var(--bubblegum)}
+.q-nav{display:flex;gap:10px;margin-top:16px}
+.q-nav .btn{margin:0}
+.btn-ghost{background:transparent;color:var(--maroon);border:2px solid var(--maroon)}
+/* boarding pass */
+.pass{background:var(--maroon);color:var(--bubblegum);border-radius:20px;overflow:hidden;margin:6px 0 18px}
+.pass-top{padding:18px 20px 14px;display:flex;justify-content:space-between;align-items:center}
+.pass-top img{height:22px;width:auto}
+.pass-top span{font-weight:700;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase}
+.pass-mid{padding:4px 20px 16px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pass-mid small{display:block;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.pass-mid b{font-size:1.05rem}
+.pass-tear{border-top:2px dashed var(--bubblegum);margin:0 14px;opacity:.6}
+.pass-bot{padding:14px 20px 18px;font-family:var(--pixel);font-weight:700;font-size:1.05rem}
+.share{display:flex;gap:8px;margin-top:8px}
+.share input{flex:1;min-width:0;font:inherit;font-size:.85rem;border:2px solid var(--maroon);border-radius:12px;padding:10px 12px;background:#fff;color:var(--maroon)}
+.modal .share .btn{flex:none;width:auto;padding:.8em 1.2em;margin:0}
+.exit .modal{max-width:440px;background:var(--maroon);color:var(--bubblegum)}
+.exit .modal h3{color:var(--bubblegum)}
+.exit .field label,.exit .consent,.exit .err{color:var(--bubblegum)}
+.exit .field input{border-color:var(--bubblegum)}
+.exit .btn{background:var(--bubblegum);color:var(--maroon)}
+.exit .close{background:var(--deep-cherry);color:var(--bubblegum)}
+.demo-flag{position:fixed;left:12px;bottom:12px;z-index:60;background:var(--black);color:var(--cream);font:700 11px/1.3 var(--body);padding:8px 10px;border-radius:10px;max-width:240px;opacity:.9}
+</style>
+</head>
+<body>
+
+<!-- ======================= HERO ======================= -->
+<header class="hero" id="top">
+  <nav class="nav" aria-label="Main">
+    <img src="assets/img/logotype-cream.svg" alt="Roaming Gemini">
+    <button class="btn btn-cream" data-open-signup>Join the waitlist</button>
+  </nav>
+
+  <!-- Swap in Maria's shot of Shenea in the pink suit: save it as assets/img/hero-shenea.jpg -->
+  <img class="hero-photo" src="assets/img/hero-shenea.jpg" alt="Shenea, founder of Roaming Gemini, in a pink suit with Roamee" onload="this.closest('.hero').classList.add('has-photo')" onerror="this.remove()">
+  <div class="hero-placeholder" aria-hidden="true">
+    <svg class="star" style="width:min(70vw,720px);right:-8vw;top:6vh;transform:rotate(14deg)" viewBox="0 0 100 100"><path fill="#F6CDE2" d="M50 3l13.6 30.2 32.9 3.6-24.5 22.3 6.9 32.4L50 74.9 21.1 91.5 28 59.1 3.5 36.8l32.9-3.6z"/></svg>
+    <div class="ph-label">PLACEHOLDER: full-bleed photo of Shenea in her pink suit</div>
+  </div>
+
+  <div class="hero-inner">
+    <span class="pill">tech.out.for.the.girls</span>
+    <h1 class="display">For the productive girlies</h1>
+    <p class="hero-sub">Roamee turns your laptop into three screens, wherever you work. Join the High Flyers for a launch-only discount and first access.</p>
+    <div class="hero-cta">
+      <button class="btn btn-maroon" data-open-signup>Grab your seat</button>
+      <small>Now boarding. Launching 2027.</small>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- ======================= HIGH FLYERS ======================= -->
+<section class="flyers" id="high-flyers" aria-labelledby="hf-title">
+  <div class="wrap">
+    <div class="eyebrow">The waitlist</div>
+    <h2 class="display" id="hf-title">Welcome to the High Flyers</h2>
+    <p class="lede">Our VIP club for the girls who get their tech out with confidence. Grab your seat, answer five quick questions about how you work, and you're in.</p>
+
+    <div class="perks">
+      <div class="perk"><div class="num">01</div><h3>A launch-only discount</h3><p>High Flyers get a discount at launch that the public won't.</p></div>
+      <div class="perk"><div class="num">02</div><h3>Priority boarding</h3><p>First access to Roamee before it opens to everyone else.</p></div>
+      <div class="perk"><div class="num">03</div><h3>The inside line</h3><p>Behind-the-scenes updates from Shenea, and a say in what we make next.</p></div>
+    </div>
+
+    <div class="steps">
+      <div class="step"><b>Grab your seat</b>Pop in your name and email.</div>
+      <div class="step"><b>Check in</b>Answer five quick questions. It takes about a minute.</div>
+      <div class="step"><b>Board first</b>We'll email your discount and early access before launch.</div>
+    </div>
+
+    <div class="cta-row">
+      <button class="btn btn-maroon" data-open-signup>Join the High Flyers</button>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= WHAT ROAMEE IS ======================= -->
+<section class="roamee" id="roamee" aria-labelledby="roamee-title">
+  <div class="wrap">
+    <h2 class="display" id="roamee-title">Meet Roamee</h2>
+    <p class="lede">One screen wasn't cutting it. Roamee adds two extra screens beside your laptop, so you can see everything at once and get more done. Unfold, plug in, go.</p>
+    <p class="hint" id="drag-hint">Drag to turn it around. Tap the dots to see how it works.</p>
+
+    <div class="stage" id="stage">
+      <!-- Interactive 3D model (rough first pass). Edit hotspot text in assets/roamee-3d.html (HOTSPOTS array). -->
+      <iframe src="assets/roamee-3d.html?embed=1" title="Interactive 3D model of Roamee: drag to turn it, tap the dots for features" loading="lazy"></iframe>
+    </div>
+
+    <ul class="spec-list">
+      <li><b>2 x 15.6"</b>Full HD screens</li>
+      <li><b>13" to 16"</b>laptops, Mac and Windows</li>
+      <li><b>USB-C</b>plug in and go</li>
+      <li><b>Folds flat</b>into its carry case</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ======================= FAQ ======================= -->
+<section class="faq" id="faq" aria-labelledby="faq-title">
+  <div class="wrap">
+    <h2 class="display" id="faq-title">Questions, answered</h2>
+    <div class="faq-list">
+      <details><summary>What is Roamee?</summary>
+        <p>Two extra 15.6" Full HD screens that sit beside your laptop on our aluminium Halo Stand. Your laptop becomes a three-screen workspace at the café, the kitchen bench, the couch or the hotel desk.</p></details>
+      <details><summary>Will it work with my Mac?</summary>
+        <p>Roamee works with Mac and Windows laptops from 13" to 16" over USB-C. One thing to know: base M1 to M4 MacBooks need the adapter in our Mac-Ready Set to run both screens. We'll make it easy to pick the right set at launch.</p></details>
+      <details><summary>Will it tip my laptop over?</summary>
+        <p>No. The Halo Stand sits behind your laptop and nothing clips onto it. A built-in kickstand carries the weight of the screens, so your laptop stays put. The whole set weighs 2.39 kg.</p></details>
+      <details><summary>Can I turn the screens?</summary>
+        <p>Yes. The arms swivel up to 235°, and each screen turns to portrait for scrolling feeds, long docs and content calendars.</p></details>
+      <details><summary>What comes in the box?</summary>
+        <p>Roamee on the Halo Stand, a carry case, cables, a cleaning cloth and a quick-start guide.</p></details>
+      <details><summary>When does it launch, and how much is it?</summary>
+        <p>We're launching in 2027, once stock lands. High Flyers hear the price and the date first, and get a launch-only discount.</p></details>
+      <details><summary>What if I don't love it?</summary>
+        <p>Every Roamee comes with The 30-Day Roam Test: try it for 30 days, and if it's not for you, send it back for a refund. That's on top of your rights under Australian Consumer Law. Full terms at launch.</p></details>
+      <details><summary>What's a High Flyer?</summary>
+        <p>Our waitlist VIP club. Join with your email, answer five quick questions, and you'll get first access plus a launch-only discount. Your answers help us build Roamee around how you actually work.</p></details>
+      <details><summary>Will you spam me?</summary>
+        <p>Never. We'll email you with updates, your early access and your discount. Unsubscribe any time.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- ======================= FINAL CTA ======================= -->
+<section class="final" aria-labelledby="final-title">
+  <svg class="star" style="width:min(60vw,560px);right:-10vw;bottom:-14vw;transform:rotate(-12deg)" viewBox="0 0 100 100" aria-hidden="true"><path fill="#F6CDE2" d="M50 3l13.6 30.2 32.9 3.6-24.5 22.3 6.9 32.4L50 74.9 21.1 91.5 28 59.1 3.5 36.8l32.9-3.6z"/></svg>
+  <div class="wrap">
+    <h2 class="display" id="final-title">Get your tech out</h2>
+    <p>Seats on the High Flyers list are open now.</p>
+    <button class="btn btn-maroon" data-open-signup>Grab your seat</button>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="row">
+      <img src="assets/img/primary-pink.svg" alt="Roaming Gemini">
+      <nav aria-label="Social">
+        <a href="#" data-social="instagram" target="_blank" rel="noopener">Instagram</a>
+        <a href="#" data-social="tiktok" target="_blank" rel="noopener">TikTok</a>
+      </nav>
+    </div>
+    <div class="fine">© <span id="yr"></span> Roaming Gemini. Australian owned. Made for the girls who get their tech out with confidence.</div>
+  </div>
+</footer>
+
+<!-- ======================= SIGN-UP MODAL ======================= -->
+<div class="overlay" id="signup" role="dialog" aria-modal="true" aria-labelledby="su-title">
+  <div class="modal">
+    <button class="close" data-close aria-label="Close">×</button>
+
+    <!-- Step 1: grab your seat -->
+    <div data-step="seat">
+      <h3 id="su-title">Grab your seat</h3>
+      <p>Join the High Flyers for a launch-only discount and first access to Roamee.</p>
+      <form id="seat-form" novalidate>
+        <div class="field"><label for="fn">First name</label><input id="fn" name="first_name" autocomplete="given-name" required></div>
+        <div class="field"><label for="em">Email</label><input id="em" name="email" type="email" autocomplete="email" required></div>
+        <button class="btn btn-maroon" type="submit">Next: check in</button>
+        <div class="err" aria-live="polite"></div>
+        <p class="consent">By joining, you agree to get emails from Roaming Gemini. Unsubscribe any time.</p>
+      </form>
+    </div>
+
+    <!-- Step 2: check-in survey -->
+    <div data-step="survey" hidden>
+      <div class="progress" id="progress"></div>
+      <form id="survey-form">
+        <div id="q-host"></div>
+        <div class="err" aria-live="polite"></div>
+        <div class="q-nav">
+          <button class="btn btn-ghost" type="button" id="q-back">Back</button>
+          <button class="btn btn-maroon" type="submit" id="q-next">Next</button>
+        </div>
+      </form>
+    </div>
+
+    <!-- Step 3: boarding pass -->
+    <div data-step="pass" hidden>
+      <h3>You're a High Flyer</h3>
+      <p>Your boarding pass is in. Keep an eye on your inbox for your discount and early access.</p>
+      <div class="pass" aria-label="Boarding pass">
+        <div class="pass-top"><img src="assets/img/logotype-cream.svg" alt="Roaming Gemini"><span>Boarding pass</span></div>
+        <div class="pass-mid">
+          <div><small>Passenger</small><b id="pass-name">You</b></div>
+          <div><small>Class</small><b>High Flyer</b></div>
+          <div><small>Boarding</small><b>Priority</b></div>
+          <div><small>Seat</small><b>Window, obviously</b></div>
+        </div>
+        <div class="pass-tear"></div>
+        <div class="pass-bot">more done, everywhere</div>
+      </div>
+      <p style="font-weight:700;margin-bottom:4px">Bring your girls</p>
+      <p style="font-size:.92rem;margin-bottom:6px">Share your link so your work besties get a seat too.</p>
+      <div class="share"><input id="ref-link" readonly aria-label="Your share link"><button class="btn btn-maroon" type="button" id="copy-ref">Copy</button></div>
+    </div>
+  </div>
+</div>
+
+<!-- ======================= EXIT-INTENT POP-UP ======================= -->
+<div class="overlay exit" id="exit" role="dialog" aria-modal="true" aria-labelledby="ex-title">
+  <div class="modal">
+    <button class="close" data-close aria-label="Close">×</button>
+    <h3 id="ex-title">Wait, don't fly off yet</h3>
+    <p>Join the High Flyers and get a launch-only discount plus first access to Roamee.</p>
+    <form id="exit-form" novalidate>
+      <div class="field"><label for="ex-fn">First name</label><input id="ex-fn" name="first_name" autocomplete="given-name" required></div>
+      <div class="field"><label for="ex-em">Email</label><input id="ex-em" name="email" type="email" autocomplete="email" required></div>
+      <button class="btn btn-maroon" type="submit">Save my seat</button>
+      <div class="err" aria-live="polite"></div>
+      <p class="consent">By joining, you agree to get emails from Roaming Gemini. Unsubscribe any time.</p>
+    </form>
+  </div>
+</div>
+
+<script>
+/* =====================================================================
+   SETTINGS: fill these in before going live.
+   KLAVIYO_PUBLIC_KEY = the 6-character "Public API key / Site ID" from
+   Shenea's Roaming Gemini Klaviyo (Settings > Account > API keys).
+   It's designed to be public, so it is safe in this file.
+   Never put a PRIVATE key (starts with pk_) here.
+   ===================================================================== */
+const CONFIG = {
+  KLAVIYO_PUBLIC_KEY: "",          // e.g. "AbC123"
+  KLAVIYO_LIST_ID: "",             // the High Flyers waitlist list id
+  SITE_URL: "https://roaminggemini.com.au",
+  INSTAGRAM_URL: "",               // e.g. "https://instagram.com/<handle>"
+  TIKTOK_URL: ""                   // e.g. "https://tiktok.com/@<handle>"
+};
+const DEMO = !CONFIG.KLAVIYO_PUBLIC_KEY || !CONFIG.KLAVIYO_LIST_ID;
+
+/* ---------- Check-in survey (Priestley-style: situation, obstacle, outcome) ---------- */
+const QUESTIONS = [
+  {key:"rg_work_type", title:"What do you do for work?", help:"Pick the closest.", type:"radio",
+   options:["Freelancer or self-employed","Remote or hybrid employee","Small business owner","Student","Something else"]},
+  {key:"rg_work_spots", title:"Where do you get most of your work done?", help:"Pick all that apply.", type:"check",
+   options:["Cafés","Kitchen bench or home desk","The couch","Hotels and travel","Co-working space or office"]},
+  {key:"rg_laptop", title:"What laptop are you on?", help:"So we can make sure Roamee fits your setup.", type:"radio",
+   options:["MacBook Air","MacBook Pro","Windows laptop","Not sure"]},
+  {key:"rg_pain", title:"What's the most annoying part of working on one screen?", help:"Be honest, we've all been there.", type:"radio",
+   options:["Flipping between tabs and windows","Can't see the brief and the work at once","Squinting at a tiny screen","Getting less done than I want","Something else"],
+   other:"rg_pain_other"},
+  {key:"rg_socials", title:"Where do you hang out online?", help:"Pick all that apply.", type:"check",
+   options:["Instagram","TikTok","YouTube","Pinterest","None of these"],
+   extra:{key:"rg_anything_else", label:"Anything you'd love us to know? (optional)"}}
+];
+
+/* ---------- Helpers ---------- */
+const $ = (s, el=document) => el.querySelector(s);
+const $$ = (s, el=document) => [...el.querySelectorAll(s)];
+const store = {
+  get(k){ try{ return sessionStorage.getItem(k) }catch(e){ return null } },
+  set(k,v){ try{ sessionStorage.setItem(k,v) }catch(e){} },
+  lget(k){ try{ return localStorage.getItem(k) }catch(e){ return null } },
+  lset(k,v){ try{ localStorage.setItem(k,v) }catch(e){} }
+};
+const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
+const refCode = email => { let h=0; for (const c of email.toLowerCase()) h=(h*31+c.charCodeAt(0))>>>0; return h.toString(36).slice(0,7) };
+
+document.getElementById("yr").textContent = new Date().getFullYear();
+$$("[data-social]").forEach(a => {
+  const url = a.dataset.social === "instagram" ? CONFIG.INSTAGRAM_URL : CONFIG.TIKTOK_URL;
+  if (url) a.href = url; else a.remove();
+});
+
+/* Referral: remember ?ref=xxxx from a friend's link */
+const incomingRef = new URLSearchParams(location.search).get("ref");
+if (incomingRef) store.lset("rg_referred_by", incomingRef.slice(0,20));
+
+/* ---------- Klaviyo (client-side APIs, public key only) ---------- */
+const KL = "https://a.klaviyo.com/client";
+const HEADERS = {"Content-Type":"application/vnd.api+json","revision":"2024-10-15"};
+async function klaviyo(path, body){
+  if (DEMO){ console.info("[demo] would send to Klaviyo", path, body); await new Promise(r=>setTimeout(r,400)); return; }
+  const res = await fetch(`${KL}/${path}/?company_id=${encodeURIComponent(CONFIG.KLAVIYO_PUBLIC_KEY)}`,
+    {method:"POST", headers:HEADERS, body:JSON.stringify(body)});
+  if (!res.ok && res.status !== 202) throw new Error("Klaviyo " + res.status);
+}
+function subscribe(first_name, email, source){
+  const properties = {rg_waitlist_source: source, rg_referral_code: refCode(email)};
+  const by = store.lget("rg_referred_by"); if (by) properties.rg_referred_by = by;
+  return klaviyo("subscriptions", {data:{type:"subscription",
+    attributes:{custom_source:"Waitlist page: " + source,
+      profile:{data:{type:"profile",attributes:{email, first_name, properties,
+        subscriptions:{email:{marketing:{consent:"SUBSCRIBED"}}}}}}},
+    relationships:{list:{data:{type:"list",id:CONFIG.KLAVIYO_LIST_ID}}}}});
+}
+function saveSurvey(email, answers){
+  const props = {...answers, rg_high_flyer:true};
+  return Promise.all([
+    klaviyo("profiles", {data:{type:"profile",attributes:{email, properties:props}}}),
+    klaviyo("events", {data:{type:"event",attributes:{properties:props,
+      metric:{data:{type:"metric",attributes:{name:"Completed High Flyers Check-in"}}},
+      profile:{data:{type:"profile",attributes:{email}}}}}})
+  ]);
+}
+
+/* ---------- Modal plumbing ---------- */
+let lastFocus = null;
+function openOverlay(el){ lastFocus = document.activeElement; $$(".overlay.open").forEach(o=>o.classList.remove("open")); el.classList.add("open"); document.body.style.overflow="hidden"; setTimeout(()=>{ const f=$("input:not([readonly]), button[type=submit]", el); f && f.focus(); },30); }
+function closeOverlay(el){ el.classList.remove("open"); document.body.style.overflow=""; lastFocus && lastFocus.focus(); }
+$$(".overlay").forEach(o => {
+  o.addEventListener("click", e => { if (e.target === o || e.target.closest("[data-close]")) closeOverlay(o); });
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape") $$(".overlay.open").forEach(closeOverlay); });
+
+const signup = $("#signup");
+let person = {first_name:"", email:""};
+function showStep(name){ $$("[data-step]", signup).forEach(s => s.hidden = s.dataset.step !== name); }
+$$("[data-open-signup]").forEach(b => b.addEventListener("click", () => {
+  if (store.lget("rg_high_flyer")) { fillPass(); showStep("pass"); }
+  else if (person.email) { showStep("survey"); renderQ(); }
+  else showStep("seat");
+  openOverlay(signup);
+}));
+
+async function handleSeat(form, source){
+  const err = $(".err", form), btn = $("button[type=submit]", form);
+  const first_name = form.first_name.value.trim(), email = form.email.value.trim();
+  if (!first_name){ err.textContent = "Pop in your first name."; form.first_name.focus(); return; }
+  if (!emailOk(email)){ err.textContent = "That email doesn't look quite right."; form.email.focus(); return; }
+  err.textContent = ""; btn.disabled = true; const label = btn.textContent; btn.textContent = "Saving your seat...";
+  try{
+    await subscribe(first_name, email, source);
+    person = {first_name, email}; store.lset("rg_joined","1");
+    showStep("survey"); qi = 0; renderQ(); openOverlay(signup);
+  }catch(e){ err.textContent = "Something went wrong. Try again in a moment."; console.error(e); }
+  finally{ btn.disabled = false; btn.textContent = label; }
+}
+$("#seat-form").addEventListener("submit", e => { e.preventDefault(); handleSeat(e.target, "main"); });
+$("#exit-form").addEventListener("submit", e => { e.preventDefault(); handleSeat(e.target, "exit pop-up"); });
+
+/* ---------- Survey ---------- */
+let qi = 0; const answers = {};
+function renderQ(){
+  const q = QUESTIONS[qi];
+  $("#progress").innerHTML = QUESTIONS.map((_,i)=>`<i class="${i<=qi?"on":""}"></i>`).join("");
+  const type = q.type === "check" ? "checkbox" : "radio";
+  const chosen = [].concat(answers[q.key] || []);
+  let html = `<div class="q"><h4>${q.title}</h4><div class="help">Question ${qi+1} of ${QUESTIONS.length}. ${q.help}</div><div class="opts" role="group" aria-label="${q.title}">` +
+    q.options.map(o=>`<label class="opt"><input type="${type}" name="q" value="${o}" ${chosen.includes(o)?"checked":""}>${o}</label>`).join("") + `</div>`;
+  if (q.other) html += `<div class="field" style="margin-top:10px"><label for="q-other">Tell us more (optional)</label><input id="q-other" value="${(answers[q.other]||"").replace(/"/g,"&quot;")}"></div>`;
+  if (q.extra) html += `<div class="field" style="margin-top:12px"><label for="q-extra">${q.extra.label}</label><textarea id="q-extra">${answers[q.extra.key]||""}</textarea></div>`;
+  $("#q-host").innerHTML = html + `</div>`;
+  $("#q-back").style.visibility = qi === 0 ? "hidden" : "visible";
+  $("#q-next").textContent = qi === QUESTIONS.length-1 ? "Board as a High Flyer" : "Next";
+  $(".err", $("#survey-form")).textContent = "";
+}
+function collect(){
+  const q = QUESTIONS[qi]; const vals = $$("#q-host input[name=q]:checked").map(i=>i.value);
+  if (!vals.length) return false;
+  answers[q.key] = q.type === "check" ? vals : vals[0];
+  if (q.other){ const v=$("#q-other").value.trim(); if (v) answers[q.other]=v.slice(0,300); }
+  if (q.extra){ const v=$("#q-extra").value.trim(); if (v) answers[q.extra.key]=v.slice(0,500); }
+  return true;
+}
+$("#q-back").addEventListener("click", () => { collect(); if (qi>0){ qi--; renderQ(); } });
+$("#survey-form").addEventListener("submit", async e => {
+  e.preventDefault(); const err = $(".err", e.target);
+  if (!collect()){ err.textContent = "Pick at least one to keep going."; return; }
+  if (qi < QUESTIONS.length-1){ qi++; renderQ(); return; }
+  const btn = $("#q-next"); btn.disabled = true; btn.textContent = "Checking you in...";
+  try{
+    await saveSurvey(person.email, answers);
+    store.lset("rg_high_flyer","1"); store.lset("rg_name", person.first_name); store.lset("rg_ref", refCode(person.email));
+    fillPass(); showStep("pass");
+  }catch(ex){ err.textContent = "Something went wrong. Try again in a moment."; console.error(ex); }
+  finally{ btn.disabled = false; }
+});
+function fillPass(){
+  $("#pass-name").textContent = person.first_name || store.lget("rg_name") || "You";
+  const code = person.email ? refCode(person.email) : (store.lget("rg_ref") || "");
+  $("#ref-link").value = CONFIG.SITE_URL + "/?ref=" + code;
+}
+$("#copy-ref").addEventListener("click", async () => {
+  const v = $("#ref-link").value, b = $("#copy-ref");
+  try{
+    if (navigator.share && matchMedia("(pointer:coarse)").matches){ await navigator.share({title:"Roaming Gemini", text:"Join me on the High Flyers waitlist", url:v}); return; }
+    await navigator.clipboard.writeText(v); b.textContent = "Copied";
+  }catch(e){ $("#ref-link").select(); }
+  setTimeout(()=>b.textContent="Copy",1800);
+});
+
+/* ---------- Exit intent (once per visit, never after joining) ---------- */
+const exitEl = $("#exit");
+function maybeExit(){
+  if (store.get("rg_exit_shown") || store.lget("rg_joined") || $(".overlay.open")) return;
+  store.set("rg_exit_shown","1"); openOverlay(exitEl);
+}
+let armed = false; setTimeout(()=>armed=true, 6000);
+document.addEventListener("mouseout", e => { if (armed && !e.relatedTarget && e.clientY <= 4) maybeExit(); });
+/* Phones have no mouse: show it when someone scrolls back up fast after reading half the page */
+let lastY = scrollY, lastT = Date.now(), maxDepth = 0;
+addEventListener("scroll", () => {
+  const now = Date.now(), y = scrollY;
+  maxDepth = Math.max(maxDepth, y / (document.body.scrollHeight - innerHeight));
+  const speed = (lastY - y) / Math.max(1, now - lastT);
+  if (armed && matchMedia("(pointer:coarse)").matches && maxDepth > .5 && speed > 2.2) maybeExit();
+  lastY = y; lastT = now;
+}, {passive:true});
+
+if (DEMO){ const f=document.createElement("div"); f.className="demo-flag"; f.textContent="Preview mode: sign-ups aren't saved until the Klaviyo key is added."; document.body.appendChild(f); }
+</script>
+</body>
+</html>
