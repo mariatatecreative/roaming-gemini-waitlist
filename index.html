@@ -58,13 +58,26 @@ a{color:inherit}
 .hero-cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
 .hero-cta small{font-weight:700;font-size:1.2rem;color:var(--cream)}
 
+
+/* ---------- WHY ---------- */
+.why{background:var(--soft-cream);padding:clamp(64px,10vw,120px) 0}
+.why h2{font-size:clamp(44px,7.5vw,104px);max-width:16ch}
+.why .lede{max-width:46ch;font-size:1.1rem;margin:18px 0 0}
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin:40px 0}
+.why-card{background:var(--cream);border-radius:22px;padding:26px 24px}
+.why-card .worry{display:block;font-weight:700;font-size:.95rem;color:var(--berry);margin-bottom:10px}
+.why-card h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(24px,2vw,30px);overflow-wrap:anywhere;line-height:.9;margin:0 0 10px}
+.why-card p{margin:0}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.cta-note{font-weight:700}
+
 /* ---------- HIGH FLYERS ---------- */
-.flyers{background:var(--soft-cream);padding:clamp(64px,10vw,120px) 0;position:relative;overflow:hidden}
-.flyers .eyebrow{font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem;color:var(--berry)}
+.flyers{background:var(--bubblegum);padding:clamp(64px,10vw,120px) 0;position:relative;overflow:hidden}
+.flyers .eyebrow{font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem;color:var(--maroon)}
 .flyers h2{font-size:clamp(48px,8vw,110px);margin:.15em 0 .3em}
 .flyers .lede{max-width:46ch;font-size:1.1rem}
 .perks{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin:40px 0 48px}
-.perk{background:var(--cream);border-radius:22px;padding:26px 24px;position:relative}
+.perk{background:var(--soft-cream);border-radius:22px;padding:26px 24px;position:relative}
 .perk .num{font-family:var(--display);font-size:56px;line-height:.8;color:var(--maroon)}
 .perk h3{font-size:1.15rem;margin:.6em 0 .3em}
 .perk p{margin:0}
@@ -180,13 +193,49 @@ footer .fine{margin-top:28px;opacity:.85;font-size:.8rem}
     <h1 class="display">For the productive girlies</h1>
     <p class="hero-sub">Roamee turns your laptop into three screens, wherever you work. Join the High Flyers for a launch-only discount and first access.</p>
     <div class="hero-cta">
-      <button class="btn btn-maroon" data-open-signup>Grab your seat</button>
-      <small>Now boarding. Launching 2027.</small>
+      <a class="btn btn-maroon" href="#roamee">See how it works</a>
+      <button class="btn btn-cream" data-open-signup>Grab your seat</button>
     </div>
   </div>
 </header>
 
 <main>
+<!-- ======================= WHAT ROAMEE IS ======================= -->
+<section class="roamee" id="roamee" aria-labelledby="roamee-title">
+  <div class="wrap">
+    <h2 class="display" id="roamee-title">Meet Roamee</h2>
+    <p class="lede">One screen wasn't cutting it. So we made Roamee: two extra 15.6" Full HD screens that sit beside your laptop and turn it into a three-screen workspace, anywhere. See everything at once and get more done.</p>
+    <p class="hint" id="drag-hint">Drag to turn it around. Tap the dots to see how it works.</p>
+
+    <div class="stage" id="stage">
+      <!-- Interactive 3D model (rough first pass). Edit hotspot text in assets/roamee-3d.html (HOTSPOTS array). -->
+      <iframe src="assets/roamee-3d.html?embed=1" title="Interactive 3D model of Roamee: drag to turn it, tap the dots for features" loading="lazy"></iframe>
+    </div>
+
+    <ul class="spec-list">
+      <li><b>2 x 15.6"</b>Full HD screens</li>
+      <li><b>13" to 16"</b>laptops, Mac and Windows</li>
+      <li><b>USB-C</b>plug in and go</li>
+      <li><b>Folds flat</b>into its carry case</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ======================= WHY ROAMEE ======================= -->
+<section class="why" id="why" aria-labelledby="why-title">
+  <div class="wrap">
+    <h2 class="display" id="why-title">Made for how you actually work</h2>
+    <p class="lede">Café, kitchen bench, couch, hotel desk. Wherever you open your laptop, Roamee turns it into a proper setup.</p>
+    <div class="why-grid">
+      <article class="why-card"><span class="worry">"14 tabs, one tiny screen"</span><h3>See everything at once</h3><p>Your brief, your Canva and your inbox side by side. Less flipping, more done.</p></article>
+      <article class="why-card"><span class="worry">"Will it work on my Mac?"</span><h3>Made to fit</h3><p>Fits 13" to 16" laptops, Mac and Windows, over USB-C. Base M1 to M4 MacBooks just add our Mac-Ready Set.</p></article>
+      <article class="why-card"><span class="worry">"Won't it tip my laptop?"</span><h3>Steady as you like</h3><p>The Halo Stand sits behind your laptop and a kickstand carries the weight. Nothing clips on.</p></article>
+      <article class="why-card"><span class="worry">"Sounds fiddly"</span><h3>Unfold, plug in, go</h3><p>Set up in a minute. When you're done, it folds flat and slides into its carry case.</p></article>
+    </div>
+    <div class="cta-row"><button class="btn btn-maroon" data-open-signup>Join the High Flyers</button><span class="cta-note">Launch-only discount and first access.</span></div>
+  </div>
+</section>
+
 <!-- ======================= HIGH FLYERS ======================= -->
 <section class="flyers" id="high-flyers" aria-labelledby="hf-title">
   <div class="wrap">
@@ -212,26 +261,6 @@ footer .fine{margin-top:28px;opacity:.85;font-size:.8rem}
   </div>
 </section>
 
-<!-- ======================= WHAT ROAMEE IS ======================= -->
-<section class="roamee" id="roamee" aria-labelledby="roamee-title">
-  <div class="wrap">
-    <h2 class="display" id="roamee-title">Meet Roamee</h2>
-    <p class="lede">One screen wasn't cutting it. Roamee adds two extra screens beside your laptop, so you can see everything at once and get more done. Unfold, plug in, go.</p>
-    <p class="hint" id="drag-hint">Drag to turn it around. Tap the dots to see how it works.</p>
-
-    <div class="stage" id="stage">
-      <!-- Interactive 3D model (rough first pass). Edit hotspot text in assets/roamee-3d.html (HOTSPOTS array). -->
-      <iframe src="assets/roamee-3d.html?embed=1" title="Interactive 3D model of Roamee: drag to turn it, tap the dots for features" loading="lazy"></iframe>
-    </div>
-
-    <ul class="spec-list">
-      <li><b>2 x 15.6"</b>Full HD screens</li>
-      <li><b>13" to 16"</b>laptops, Mac and Windows</li>
-      <li><b>USB-C</b>plug in and go</li>
-      <li><b>Folds flat</b>into its carry case</li>
-    </ul>
-  </div>
-</section>
 
 <!-- ======================= FAQ ======================= -->
 <section class="faq" id="faq" aria-labelledby="faq-title">
