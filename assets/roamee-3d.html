@@ -158,13 +158,24 @@ function lines(parent, polys){
   parent.add(l); decals.push(l); return l;
 }
 const rect = (x0,y0,x1,y1,z) => [[x0,y0,z],[x1,y0,z],[x1,y1,z],[x0,y1,z],[x0,y0,z]];
-function screenUI(w,h,z,variant){
-  const b=.9, x0=-w/2+b, x1=w/2-b, y0=-h/2+b, y1=h/2-b, ix0=x0+1.4, ix1=x1-1.4, iy0=y0+1.4, iy1=y1-1.4;
-  const out=[rect(x0,y0,x1,y1,z), rect(ix0,iy0,ix1,iy1,z), [[ix0,iy1-1.6,z],[ix1,iy1-1.6,z]]];
-  if (variant===0){ const n=4, cw=(ix1-ix0-1)/n; for(let c=0;c<n;c++){const cx=ix0+.5+c*cw; out.push(rect(cx+.3,iy0+.6,cx+cw-.3,iy1-2.4,z));} }
-  else if (variant===1){ let y=iy1-3.2, k=0; while(y>iy0+.8){ out.push([[ix0+1,y,z],[ix0+1+(ix1-ix0-2)*(k%2?0.6:0.95),y,z]]); y-=1.6; k++; } }
-  else { out.push([[ix0+1,iy0+1,z],[ix0+1,iy1-2.6,z]],[[ix0+1,iy0+1,z],[ix1-1,iy0+1,z]]);
-    const q=[[0,.2],[.2,.45],[.4,.35],[.6,.7],[.8,.6],[1,.9]].map(([p,r])=>[ix0+1.8+p*(ix1-ix0-3.6), iy0+1.8+r*(iy1-iy0-5.2), z]); out.push(q); }
+let seed=7; const rnd=()=>{seed=seed*16807%2147483647; return (seed-1)/2147483646;};
+const dotMat = new THREE.PointsMaterial({color:C.line, size:.16, sizeAttenuation:true});
+function screenUI(w,h,z){ const b=.9; return [rect(-w/2+b,-h/2+b,w/2-b,h/2-b,z)]; }
+/* soft stipple grain on a screen, densest top-left like a sheen */
+function grain(parent,w,h,z,dy=0){
+  const b=.9, x0=-w/2+b+.4, x1=w/2-b-.4, y0=-h/2+b+.4, y1=h/2-b-.4, pts=[];
+  const n=Math.round((x1-x0)*(y1-y0)*1.1);
+  for(let i=0;i<n;i++){ const u=rnd(), v=rnd(); if (rnd() > (1-.65*u)*(.2+.8*v)) continue;
+    pts.push(new THREE.Vector3(x0+u*(x1-x0), y0+v*(y1-y0)+dy, z)); }
+  const p=new THREE.Points(new THREE.BufferGeometry().setFromPoints(pts), dotMat); parent.add(p); return p;
+}
+/* keyboard: 5 rows of key squares + space bar row */
+function keyboard(kx0,kx1,z0,z1,y){
+  const out=[], rows=5, cols=13, gap=.35, kw=(kx1-kx0-gap*(cols-1))/cols, kh=(z1-z0-gap*rows)/(rows+1);
+  const sq=(xa,za,xb,zb)=>[[xa,y,za],[xb,y,za],[xb,y,zb],[xa,y,zb],[xa,y,za]];
+  for(let r=0;r<rows;r++){const za=z0+r*(kh+gap); for(let c=0;c<cols;c++){const xa=kx0+c*(kw+gap); out.push(sq(xa,za,xa+kw,za+kh));}}
+  const za=z0+rows*(kh+gap); out.push(sq(kx0+3*(kw+gap),za,kx1-3*(kw+gap),za+kh));
+  for(let c=0;c<3;c++){const xa=kx0+c*(kw+gap); out.push(sq(xa,za,xa+kw,za+kh)); const xb=kx1-(c+1)*kw-c*gap; out.push(sq(xb,za,xb+kw,za+kh));}
   return out;
 }
 const anchors = {};
@@ -174,12 +185,12 @@ function anchor(name, parent, x,y,z){ const o=new THREE.Object3D(); o.position.s
 const laptop = new THREE.Group(); scene.add(laptop);
 const base = box(laptop, -LAP_W/2,LAP_W/2, 0,LAP_T, 0,LAP_D, 'laptop');
 { const kb=[], kx0=-LAP_W/2+3.2, kx1=LAP_W/2-3.2, y=LAP_T+.01;
-  kb.push([[kx0,y,2],[kx1,y,2],[kx1,y,11.5],[kx0,y,11.5],[kx0,y,2]]);
-  for(let r=1;r<5;r++){const z=2+r*9.5/5; kb.push([[kx0,y,z],[kx1,y,z]]);}
+  kb.push(...keyboard(kx0,kx1,1.6,11.8,y));
   kb.push([[-6,y,13.2],[6,y,13.2],[6,y,20],[-6,y,20],[-6,y,13.2]]); lines(laptop, kb); }
 const lid = new THREE.Group(); lid.position.set(0,LAP_T,.3); lid.rotation.x = -D(LID_TILT); laptop.add(lid);
 box(lid, -LAP_W/2,LAP_W/2, 0,LID_H, -LID_T,0, 'laptop');
-lines(lid, screenUI(LAP_W,LID_H,.02,1).map(p=>p.map(([x,y,z])=>[x,y+LID_H/2,z])));
+lines(lid, screenUI(LAP_W,LID_H,.02).map(p=>p.map(([x,y,z])=>[x,y+LID_H/2,z])));
+grain(lid, LAP_W, LID_H, .03, LID_H/2);
 anchor('laptop', laptop, -LAP_W/2+5, LAP_T, 16);
 
 /* ---- Halo Stand ---- */
@@ -212,7 +223,7 @@ const screens = {};
 [-1,1].forEach(sx => {
   const s = new THREE.Group(); scene.add(s);
   box(s, -SW/2,SW/2, -SH/2,SH/2, 0,ST, 'rose');
-  const face = lines(s, screenUI(SW,SH,ST+.02, sx<0?0:2));
+  lines(s, screenUI(SW,SH,ST+.02)); grain(s, SW, SH, ST+.03);
   screens[sx] = s;
 });
 anchor('stack', scene, 50-SW/2+4, 4.2, -2);
@@ -315,7 +326,7 @@ $('laptopB').addEventListener('click', e => { laptop.visible=!laptop.visible; e.
 let solid=false;
 $('solid').addEventListener('click', e => { solid=!solid; e.currentTarget.setAttribute('aria-pressed', solid);
   meshes.forEach(m => m.material = solid ? solids[m.userData.kind] : flat);
-  lineMat.color.set(solid ? 0x6a3a32 : C.line); });
+  lineMat.color.set(solid ? 0x6a3a32 : C.line); dotMat.color.set(solid ? 0x8a8f99 : C.line); });
 
 function resize(){ const w=stage.clientWidth, h=stage.clientHeight; renderer.setSize(w,h,false); camera.aspect=w/h;
   camera.fov = w < 520 ? 44 : 32; camera.updateProjectionMatrix(); }
