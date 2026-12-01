@@ -45,18 +45,19 @@ a{color:inherit}
 @media (max-width:480px){.nav img{height:22px}}
 
 /* ---------- HERO ---------- */
-.hero{position:relative;min-height:100svh;background:var(--cherry);color:var(--cream);overflow:hidden;display:flex;align-items:flex-end}
-.hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%}
-.hero-placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
-.hero-placeholder .ph-label{position:relative;z-index:1;margin-top:-18vh;border:2px dashed var(--blush);color:var(--cream);border-radius:16px;padding:14px 18px;font-weight:700;font-size:.85rem;text-align:center;max-width:260px}
-.hero.has-photo .hero-placeholder{display:none}
-.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(68,16,14,.0) 35%,rgba(68,16,14,.78) 100%);pointer-events:none}
-.hero-inner{position:relative;z-index:2;width:100%;padding:110px var(--gutter) clamp(28px,6vh,64px)}
-.hero h1{font-size:clamp(38px,11.2vw,200px);color:var(--cream);max-width:11ch}
-.hero .pill{background:var(--maroon);color:var(--bubblegum);margin-bottom:18px;transform:rotate(-3deg)}
-.hero-sub{max-width:34ch;font-size:clamp(20px,1.7vw,22px);margin:18px 0 24px;color:var(--cream);font-weight:700}
-.hero-cta{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
-.hero-cta small{font-weight:700;font-size:1.2rem;color:var(--cream)}
+.hero{position:relative;background:var(--cream);color:var(--maroon);overflow:hidden}
+.nav .btn-cream{background:var(--maroon);color:var(--bubblegum)}
+.hero-inner{position:relative;z-index:2;padding:100px var(--gutter) 0;max-width:1440px;margin:0 auto;display:grid;grid-template-columns:1fr;gap:8px 48px;align-items:end}
+@media (min-width:900px){.hero-inner{grid-template-columns:auto minmax(280px,380px)}}
+.hero h1{font-size:clamp(46px,8.4vw,150px);color:var(--maroon)}
+.hero .pill{background:var(--maroon);color:var(--bubblegum);margin-bottom:14px;transform:rotate(-3deg)}
+.hero-sub{font-size:clamp(18px,1.5vw,21px);margin:0 0 20px;color:var(--maroon);font-weight:700}
+.hero-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.btn-outline{background:transparent;color:var(--maroon);box-shadow:inset 0 0 0 2px var(--maroon)}
+.hero-photo-wrap{position:relative;margin-top:clamp(-150px,-9vw,-24px);z-index:1}
+.hero-photo{width:100%;height:auto;aspect-ratio:2752/1536;object-fit:cover;object-position:62% 60%;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 16%);mask-image:linear-gradient(180deg,transparent 0,#000 16%)}
+@media (max-width:700px){.hero-photo-wrap{margin-top:12px}.hero-photo{aspect-ratio:4/3.4;object-position:66% 100%}}
 
 
 /* ---------- WHY ---------- */
@@ -177,25 +178,27 @@ footer .fine{margin-top:28px;opacity:.85;font-size:.8rem}
 <!-- ======================= HERO ======================= -->
 <header class="hero" id="top">
   <nav class="nav" aria-label="Main">
-    <img src="assets/img/logotype-cream.svg" alt="Roaming Gemini">
+    <img src="assets/img/logotype-maroon.svg" alt="Roaming Gemini">
     <button class="btn btn-cream" data-open-signup>Join the waitlist</button>
   </nav>
 
-  <!-- Swap in Maria's shot of Shenea in the pink suit: save it as assets/img/hero-shenea.jpg -->
-  <img class="hero-photo" src="assets/img/hero-shenea.jpg" alt="Shenea, founder of Roaming Gemini, in a pink suit with Roamee" onload="this.closest('.hero').classList.add('has-photo')" onerror="this.remove()">
-  <div class="hero-placeholder" aria-hidden="true">
-    <svg class="star" style="width:min(70vw,720px);right:-8vw;top:6vh;transform:rotate(14deg)" viewBox="0 0 100 100"><path fill="#F6CDE2" d="M50 3l13.6 30.2 32.9 3.6-24.5 22.3 6.9 32.4L50 74.9 21.1 91.5 28 59.1 3.5 36.8l32.9-3.6z"/></svg>
-    <div class="ph-label">PLACEHOLDER: full-bleed photo of Shenea in her pink suit</div>
+  <div class="hero-inner">
+    <div>
+      <span class="pill">tech.out.for.the.girls</span>
+      <h1 class="display">For the productive girlies</h1>
+    </div>
+    <div>
+      <p class="hero-sub">Roamee turns your laptop into three screens, wherever you work. Join the High Flyers for a launch-only discount and first access.</p>
+      <div class="hero-cta">
+        <a class="btn btn-maroon" href="#roamee">See how it works</a>
+        <button class="btn btn-outline" data-open-signup>Grab your seat</button>
+      </div>
+    </div>
   </div>
 
-  <div class="hero-inner">
-    <span class="pill">tech.out.for.the.girls</span>
-    <h1 class="display">For the productive girlies</h1>
-    <p class="hero-sub">Roamee turns your laptop into three screens, wherever you work. Join the High Flyers for a launch-only discount and first access.</p>
-    <div class="hero-cta">
-      <a class="btn btn-maroon" href="#roamee">See how it works</a>
-      <button class="btn btn-cream" data-open-signup>Grab your seat</button>
-    </div>
+  <div class="hero-photo-wrap">
+    <!-- Placeholder hero (AI-generated, 1 Dec). Swap for the final shoot when ready. -->
+    <img class="hero-photo" src="assets/img/hero-shenea-1600.jpg" srcset="assets/img/hero-shenea-1600.jpg 1600w, assets/img/hero-shenea.jpg 2752w" sizes="100vw" width="2752" height="1536" alt="Shenea in a pink suit and star sunglasses, on a red phone beside a laptop with two extra screens">
   </div>
 </header>
 
