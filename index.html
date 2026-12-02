@@ -95,6 +95,9 @@ a{color:inherit}
 .stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--maroon)}
 @media (max-width:700px){.stage{aspect-ratio:4/5}}
 @media (prefers-reduced-motion:reduce){.btn:hover{transform:none}html{scroll-behavior:auto}}
+.size-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:18px 0 0;font-weight:700;color:var(--bubblegum)}
+.size-ctl input{accent-color:var(--bubblegum);width:min(260px,60vw)}
+.size-ctl span{font-weight:400;opacity:.9}
 .spec-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin:40px 0 0;padding:0;list-style:none}
 .spec-list li{border-top:2px solid var(--bubblegum);padding-top:12px}
 .spec-list b{display:block;font-family:var(--display);font-size:34px;line-height:.9;font-weight:400}
@@ -202,7 +205,13 @@ footer .fine{margin-top:28px;opacity:.85;font-size:.8rem}
 
     <div class="stage" id="stage">
       <!-- Interactive 3D model (rough first pass). Edit hotspot text in assets/roamee-3d.html (HOTSPOTS array). -->
-      <iframe src="assets/roamee-3d.html?embed=1" title="Interactive 3D model of Roamee: drag to turn it, tap the dots for features" loading="lazy"></iframe>
+      <iframe id="roamee-frame" src="assets/roamee-3d.html?embed=1" title="Interactive 3D model of Roamee: drag to turn it, tap the dots for features" loading="lazy"></iframe>
+    </div>
+
+    <div class="size-ctl">
+      <label for="lap-size">Your laptop: <b id="lap-size-out">15"</b></label>
+      <input type="range" id="lap-size" min="13" max="16" step="1" value="15">
+      <span>The Halo Stand extends to fit 13" to 16" laptops.</span>
     </div>
 
     <ul class="spec-list">
@@ -561,6 +570,17 @@ addEventListener("scroll", () => {
   if (armed && matchMedia("(pointer:coarse)").matches && maxDepth > .5 && speed > 2.2) maybeExit();
   lastY = y; lastT = now;
 }, {passive:true});
+
+
+/* ---------- Laptop size slider drives the 3D model (same-origin iframe) ---------- */
+(() => {
+  const r = $("#lap-size"), out = $("#lap-size-out"), f = $("#roamee-frame");
+  if (!r || !f) return;
+  r.addEventListener("input", () => {
+    out.textContent = r.value + '"';
+    try { f.contentWindow.roamee && f.contentWindow.roamee.setSize(+r.value); } catch(e) {}
+  });
+})();
 
 if (DEMO){ const f=document.createElement("div"); f.className="demo-flag"; f.textContent="Preview mode: sign-ups aren't saved until the Klaviyo key is added."; document.body.appendChild(f); }
 </script>
