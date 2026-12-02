@@ -82,7 +82,7 @@ a{color:inherit}
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0;border:2px dashed var(--maroon);border-radius:22px;overflow:hidden}
 .step{padding:22px 24px;border-right:2px dashed var(--maroon)}
 .step:last-child{border-right:0}
-.step b{display:block;font-family:var(--display);font-size:30px;line-height:.9;margin-bottom:6px}
+.step b{display:block;font-family:var(--display);font-weight:400;font-size:32px;line-height:.95;letter-spacing:.03em;margin-bottom:8px;-webkit-text-stroke:1px var(--cherry);paint-order:stroke fill}
 @media (max-width:700px){.step{border-right:0;border-bottom:2px dashed var(--maroon)}.step:last-child{border-bottom:0}}
 .flyers .cta-row{margin-top:36px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
 
@@ -95,6 +95,14 @@ a{color:inherit}
 .stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--maroon)}
 @media (max-width:700px){.stage{aspect-ratio:4/5}}
 @media (prefers-reduced-motion:reduce){.btn:hover{transform:none}html{scroll-behavior:auto}}
+.stage iframe{pointer-events:none}
+.stage.live iframe{pointer-events:auto}
+.stage-cover{position:absolute;inset:0;z-index:2;display:flex;align-items:flex-end;justify-content:center;padding:18px;background:transparent;border:0;cursor:pointer}
+.stage-cover span{background:var(--bubblegum);color:var(--maroon);font:700 .95rem/1 var(--body);padding:.9em 1.4em;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.stage.live .stage-cover{display:none}
+.stage-tools{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}
+.chip{font:700 .9rem/1 var(--body);border-radius:999px;padding:.75em 1.15em;border:2px solid var(--bubblegum);background:transparent;color:var(--bubblegum);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--bubblegum);color:var(--maroon)}
 .size-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:18px 0 0;font-weight:700;color:var(--bubblegum)}
 .size-ctl input{accent-color:var(--bubblegum);width:min(260px,60vw)}
 .size-ctl span{font-weight:400;opacity:.9}
@@ -116,7 +124,7 @@ details p{margin:0 0 22px;max-width:62ch}
 
 /* ---------- FINAL CTA + FOOTER ---------- */
 .final{background:var(--cherry);color:var(--cream);text-align:center;padding:clamp(72px,11vw,140px) 0;position:relative;overflow:hidden}
-.final h2{font-size:clamp(56px,10vw,150px);position:relative;z-index:1}
+.final h2{font-size:clamp(56px,10vw,150px);position:relative;z-index:1;-webkit-text-stroke:clamp(4px,.5vw,8px) var(--maroon);paint-order:stroke fill}
 .final p{position:relative;z-index:1;font-weight:700;font-size:1.3rem;margin:18px auto 28px;max-width:34ch}
 .final .btn{position:relative;z-index:1}
 footer{background:var(--maroon);color:var(--bubblegum);padding:48px 0 36px;font-size:.9rem}
@@ -201,13 +209,20 @@ footer .fine{margin-top:28px;opacity:.85;font-size:.8rem}
   <div class="wrap">
     <h2 class="display" id="roamee-title">Meet Roamee</h2>
     <p class="lede">One screen wasn't cutting it. So we made Roamee: two extra 15.6" Full HD screens on the Halo Stand, one either side of your laptop, turning it into a three-screen workspace, anywhere. See everything at once and get more done.</p>
-    <p class="hint" id="drag-hint">Drag to turn it around. Tap the dots to see how it works.</p>
+    <p class="hint" id="drag-hint">Tap to explore, then drag to turn it around and tap the dots to see how it works.</p>
 
     <div class="stage" id="stage">
       <!-- Interactive 3D model (rough first pass). Edit hotspot text in assets/roamee-3d.html (HOTSPOTS array). -->
+      <button class="stage-cover" id="stage-cover" type="button" aria-label="Explore the 3D model"><span>Tap to explore in 3D</span></button>
       <iframe id="roamee-frame" src="assets/roamee-3d.html?embed=1" title="Interactive 3D model of Roamee: drag to turn it, tap the dots for features" loading="lazy"></iframe>
     </div>
 
+    <div class="stage-tools" role="group" aria-label="3D model controls">
+      <button class="chip" type="button" id="z-in">Zoom in</button>
+      <button class="chip" type="button" id="z-out">Zoom out</button>
+      <button class="chip" type="button" id="portrait" aria-pressed="false">Turn screens to portrait</button>
+      <button class="chip" type="button" id="stand-hl" aria-pressed="false">Show the Halo Stand</button>
+    </div>
     <div class="size-ctl">
       <label for="lap-size">Your laptop: <b id="lap-size-out">15"</b></label>
       <input type="range" id="lap-size" min="13" max="16" step="1" value="15">
@@ -293,7 +308,7 @@ footer .fine{margin-top:28px;opacity:.85;font-size:.8rem}
 
 <!-- ======================= FINAL CTA ======================= -->
 <section class="final" aria-labelledby="final-title">
-  <svg class="star" style="width:min(60vw,560px);right:-10vw;bottom:-14vw;transform:rotate(-12deg)" viewBox="0 0 100 100" aria-hidden="true"><path fill="#F6CDE2" d="M50 3l13.6 30.2 32.9 3.6-24.5 22.3 6.9 32.4L50 74.9 21.1 91.5 28 59.1 3.5 36.8l32.9-3.6z"/></svg>
+  <svg class="star" style="width:min(44vw,420px);right:-12vw;bottom:-16vw;transform:rotate(-12deg)" viewBox="0 0 100 100" aria-hidden="true"><path fill="#F6CDE2" d="M50 3l13.6 30.2 32.9 3.6-24.5 22.3 6.9 32.4L50 74.9 21.1 91.5 28 59.1 3.5 36.8l32.9-3.6z"/></svg>
   <div class="wrap">
     <h2 class="display" id="final-title">Get your tech out</h2>
     <p>Seats on the High Flyers list are open now.</p>
@@ -580,6 +595,28 @@ addEventListener("scroll", () => {
     out.textContent = r.value + '"';
     try { f.contentWindow.roamee && f.contentWindow.roamee.setSize(+r.value); } catch(e) {}
   });
+})();
+
+
+/* ---------- 3D model: tap to explore (so the page scrolls past it), zoom, portrait, stand highlight ---------- */
+(() => {
+  const stg = $("#stage"), f = $("#roamee-frame"), cover = $("#stage-cover");
+  if (!stg || !f) return;
+  const R = () => { try { return f.contentWindow; } catch(e) { return null; } };
+  const live = on => stg.classList.toggle("live", on);
+  cover.addEventListener("click", () => live(true));
+  stg.addEventListener("mouseleave", () => { if (!matchMedia("(pointer:coarse)").matches) live(false); });
+  new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) live(false); }), {threshold:.1}).observe(stg);
+  const zoom = k => { const w = R(); if (!w) return;
+    try { w.eval(`(function(){const t=controls.target,v=camera.position.clone().sub(t);const d=Math.min(controls.maxDistance,Math.max(controls.minDistance,v.length()*${k}));camera.position.copy(t).add(v.setLength(d));controls.update();})()`); } catch(e) {} };
+  $("#z-in").addEventListener("click", () => zoom(0.8));
+  $("#z-out").addEventListener("click", () => zoom(1.25));
+  const pb = $("#portrait");
+  pb.addEventListener("click", () => { const on = pb.getAttribute("aria-pressed") !== "true"; pb.setAttribute("aria-pressed", on);
+    const w = R(); try { w.roamee.setPortrait(-1, on); w.roamee.setPortrait(1, on); } catch(e) {} });
+  const hb = $("#stand-hl");
+  hb.addEventListener("click", () => { const on = hb.getAttribute("aria-pressed") !== "true"; hb.setAttribute("aria-pressed", on);
+    try { R().roamee.highlightStand(on); } catch(e) {} });
 })();
 
 if (DEMO){ const f=document.createElement("div"); f.className="demo-flag"; f.textContent="Preview mode: sign-ups aren't saved until the Klaviyo key is added."; document.body.appendChild(f); }
