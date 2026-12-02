@@ -35,6 +35,10 @@ h1{font:400 clamp(28px,4vw,44px)/1 "Big Sexy Sans",Helvetica,Arial,sans-serif;le
 .lbl.behind{opacity:.55;z-index:1}
 .lbl.behind.open{opacity:1;z-index:3}
 aside{background:var(--panel);padding:18px 18px calc(18px + env(safe-area-inset-bottom,0px));padding-right:max(18px,env(safe-area-inset-right,0px));overflow:auto;display:flex;flex-direction:column;gap:16px;border-left:1px solid color-mix(in srgb,var(--line) 40%,transparent)}
+body.embed .step.ov{position:absolute;left:10px;top:10px;z-index:4;max-width:min(300px,calc(100% - 80px));padding:10px 12px;opacity:0;transform:translateY(-4px);transition:opacity .25s,transform .25s;pointer-events:none}
+body.embed .step.ov.show{opacity:.96;transform:none}
+body.embed .step.ov b{font-size:18px}
+body.embed .step.ov p{font-size:13px;line-height:1.35}
 .step{background:var(--deep);border-radius:12px;padding:14px}
 .step b{display:block;font:400 22px/1.05 "Big Sexy Sans",Helvetica,Arial,sans-serif;color:var(--pink);margin-bottom:6px}
 .step p{margin:0;font-size:14px}
@@ -452,6 +456,12 @@ pose(); requestAnimationFrame(tick);
     const now = Date.now(); if (now - lastTap < 300) { const p = e.changedTouches[0]; zoomAt(p.clientX, p.clientY, 0.7); lastTap = 0; } else lastTap = now; });
   window.__roameeZoom = k => { const r = renderer.domElement.getBoundingClientRect(); zoomAt(r.left + r.width/2, r.top + r.height/2, k); };
 }
-window.roamee = {setSize:i=>{st.size=clamp(i,13,16); $('size').value=st.size; pose();}, highlightStand:on=>highlight(!!on), setUnfold:u=>{anim=null; st.u=clamp(u); $('unfold').value=Math.round(st.u*1000); pose();}, view, setPortrait:(sx,on)=>{st.pTarget[sx]=on?1:0;}};
+/* embed: show the step caption over the model while the set-up / pack-away demo plays (waitlist page) */
+let ovTimer=null;
+if (document.body.classList.contains('embed')) { stage.appendChild(stepEl); stepEl.classList.add('ov'); }
+function demo(target){ if (target>=1 && st.u>.99) st.u=0; if (target<=0 && st.u<.01) st.u=1; runTo(target);
+  stepEl.classList.add('show'); clearTimeout(ovTimer);
+  const done=()=>{ if (anim) { ovTimer=setTimeout(done,300); return; } ovTimer=setTimeout(()=>stepEl.classList.remove('show'),3500); }; ovTimer=setTimeout(done,600); }
+window.roamee = {play:()=>demo(1), pack:()=>demo(0), setSize:i=>{st.size=clamp(i,13,16); $('size').value=st.size; pose();}, highlightStand:on=>highlight(!!on), setUnfold:u=>{anim=null; st.u=clamp(u); $('unfold').value=Math.round(st.u*1000); pose();}, view, setPortrait:(sx,on)=>{st.pTarget[sx]=on?1:0;}};
 }
 </script>

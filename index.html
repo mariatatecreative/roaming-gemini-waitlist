@@ -106,6 +106,7 @@ a{color:inherit}
 .zoom-ctl button:hover{background:var(--blush)}
 .stage-tools{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}
 .chip{font:700 .9rem/1 var(--body);border-radius:999px;padding:.75em 1.15em;border:2px solid var(--bubblegum);background:transparent;color:var(--bubblegum);cursor:pointer}
+.chip-solid{background:var(--bubblegum);color:var(--maroon)}
 .chip[aria-pressed="true"]{background:var(--bubblegum);color:var(--maroon)}
 .size-ctl{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:18px 0 0;font-weight:700;color:var(--bubblegum)}
 .size-ctl input{accent-color:var(--bubblegum);width:min(260px,60vw)}
@@ -226,6 +227,8 @@ footer .fine{margin-top:28px;opacity:.85;font-size:.8rem}
     </div>
 
     <div class="stage-tools" role="group" aria-label="3D model controls">
+      <button class="chip chip-solid" type="button" id="demo-setup">▶ Watch it set up</button>
+      <button class="chip chip-solid" type="button" id="demo-pack">▶ Watch it pack away</button>
       <button class="chip" type="button" id="portrait" aria-pressed="false">Turn screens to portrait</button>
       <button class="chip" type="button" id="stand-hl" aria-pressed="false">Show the Halo Stand</button>
     </div>
@@ -617,6 +620,8 @@ addEventListener("scroll", () => {
     try { if (w.__roameeZoom) w.__roameeZoom(k); } catch(e) {} };
   $("#z-in").addEventListener("click", () => zoom(0.8));
   $("#z-out").addEventListener("click", () => zoom(1.25));
+  $("#demo-setup").addEventListener("click", () => { try { R().roamee.play(); } catch(e) {} });
+  $("#demo-pack").addEventListener("click", () => { try { R().roamee.pack(); } catch(e) {} });
   const pb = $("#portrait");
   pb.addEventListener("click", () => { const on = pb.getAttribute("aria-pressed") !== "true"; pb.setAttribute("aria-pressed", on);
     const w = R(); try { w.roamee.setPortrait(-1, on); w.roamee.setPortrait(1, on); } catch(e) {} });
