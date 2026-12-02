@@ -100,6 +100,10 @@ a{color:inherit}
 .stage-cover{position:absolute;inset:0;z-index:2;display:flex;align-items:flex-end;justify-content:center;padding:18px;background:transparent;border:0;cursor:pointer}
 .stage-cover span{background:var(--bubblegum);color:var(--maroon);font:700 .95rem/1 var(--body);padding:.9em 1.4em;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
 .stage.live .stage-cover{display:none}
+.zoom-ctl{position:absolute;right:14px;top:14px;z-index:3;display:flex;flex-direction:column;border-radius:14px;overflow:hidden;box-shadow:0 6px 18px rgba(0,0,0,.3)}
+.zoom-ctl button{width:44px;height:44px;border:0;background:var(--bubblegum);color:var(--maroon);font:700 24px/1 var(--body);cursor:pointer}
+.zoom-ctl button+button{border-top:1.5px solid var(--maroon)}
+.zoom-ctl button:hover{background:var(--blush)}
 .stage-tools{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}
 .chip{font:700 .9rem/1 var(--body);border-radius:999px;padding:.75em 1.15em;border:2px solid var(--bubblegum);background:transparent;color:var(--bubblegum);cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--bubblegum);color:var(--maroon)}
@@ -209,17 +213,19 @@ footer .fine{margin-top:28px;opacity:.85;font-size:.8rem}
   <div class="wrap">
     <h2 class="display" id="roamee-title">Meet Roamee</h2>
     <p class="lede">One screen wasn't cutting it. So we made Roamee: two extra 15.6" Full HD screens on the Halo Stand, one either side of your laptop, turning it into a three-screen workspace, anywhere. See everything at once and get more done.</p>
-    <p class="hint" id="drag-hint">Tap to explore, then drag to turn it, tap a side screen to flip it to portrait, and tap the dots to see how it works.</p>
+    <p class="hint" id="drag-hint">Tap to explore. Drag to turn it, pinch, scroll or use + and − to zoom (double-tap zooms in), tap a side screen to flip it to portrait, and tap the dots to see how it works.</p>
 
     <div class="stage" id="stage">
       <!-- Interactive 3D model (rough first pass). Edit hotspot text in assets/roamee-3d.html (HOTSPOTS array). -->
       <button class="stage-cover" id="stage-cover" type="button" aria-label="Explore the 3D model"><span>Tap to explore in 3D</span></button>
+      <div class="zoom-ctl" role="group" aria-label="Zoom">
+        <button type="button" id="z-in" aria-label="Zoom in">+</button>
+        <button type="button" id="z-out" aria-label="Zoom out">−</button>
+      </div>
       <iframe id="roamee-frame" src="assets/roamee-3d.html?embed=1" title="Interactive 3D model of Roamee: drag to turn it, tap the dots for features" loading="lazy"></iframe>
     </div>
 
     <div class="stage-tools" role="group" aria-label="3D model controls">
-      <button class="chip" type="button" id="z-in">Zoom in</button>
-      <button class="chip" type="button" id="z-out">Zoom out</button>
       <button class="chip" type="button" id="portrait" aria-pressed="false">Turn screens to portrait</button>
       <button class="chip" type="button" id="stand-hl" aria-pressed="false">Show the Halo Stand</button>
     </div>
@@ -607,8 +613,8 @@ addEventListener("scroll", () => {
   cover.addEventListener("click", () => live(true));
   stg.addEventListener("mouseleave", () => { if (!matchMedia("(pointer:coarse)").matches) live(false); });
   new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) live(false); }), {threshold:.1}).observe(stg);
-  const zoom = k => { const w = R(); if (!w) return;
-    try { w.eval(`(function(){const t=controls.target,v=camera.position.clone().sub(t);const d=Math.min(controls.maxDistance,Math.max(controls.minDistance,v.length()*${k}));camera.position.copy(t).add(v.setLength(d));controls.update();})()`); } catch(e) {} };
+  const zoom = k => { live(true); const w = R(); if (!w) return;
+    try { if (w.__roameeZoom) w.__roameeZoom(k); } catch(e) {} };
   $("#z-in").addEventListener("click", () => zoom(0.8));
   $("#z-out").addEventListener("click", () => zoom(1.25));
   const pb = $("#portrait");

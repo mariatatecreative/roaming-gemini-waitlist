@@ -429,6 +429,21 @@ pose(); requestAnimationFrame(tick);
     renderer.domElement.style.cursor = over ? 'pointer' : '';
   });
 }
+/* maps-style double-click / double-tap zoom towards the point (waitlist page) */
+{ const zoomAt = (cx, cy, k) => {
+    const r = renderer.domElement.getBoundingClientRect(), m = new THREE.Vector2(((cx-r.left)/r.width)*2-1, -((cy-r.top)/r.height)*2+1);
+    const rc = new THREE.Raycaster(); rc.setFromCamera(m, camera);
+    const hit = rc.intersectObjects(scene.children, true).find(h => h.object.isMesh);
+    const t = controls.target, v = camera.position.clone().sub(t);
+    const d = Math.min(controls.maxDistance, Math.max(controls.minDistance, v.length()*k));
+    if (hit && k < 1) t.lerp(hit.point, 0.35);
+    camera.position.copy(t).add(v.setLength(d)); controls.update(); };
+  renderer.domElement.addEventListener('dblclick', e => zoomAt(e.clientX, e.clientY, e.shiftKey || e.altKey ? 1.4 : 0.7));
+  let lastTap = 0;
+  renderer.domElement.addEventListener('touchend', e => { if (e.changedTouches.length !== 1 || e.touches.length) return;
+    const now = Date.now(); if (now - lastTap < 300) { const p = e.changedTouches[0]; zoomAt(p.clientX, p.clientY, 0.7); lastTap = 0; } else lastTap = now; });
+  window.__roameeZoom = k => { const r = renderer.domElement.getBoundingClientRect(); zoomAt(r.left + r.width/2, r.top + r.height/2, k); };
+}
 window.roamee = {setSize:i=>{st.size=clamp(i,13,16); $('size').value=st.size; pose();}, highlightStand:on=>highlight(!!on), setUnfold:u=>{anim=null; st.u=clamp(u); $('unfold').value=Math.round(st.u*1000); pose();}, view, setPortrait:(sx,on)=>{st.pTarget[sx]=on?1:0;}};
 }
 </script>
