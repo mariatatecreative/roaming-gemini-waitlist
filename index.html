@@ -60,10 +60,11 @@ a{color:inherit}
 .why{background:var(--soft-cream);padding:clamp(64px,10vw,120px) 0}
 .why h2{font-size:clamp(44px,7.5vw,104px);max-width:16ch}
 .why .lede{max-width:46ch;font-size:1.1rem;margin:18px 0 0}
-.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin:40px 0}
+.why-grid{display:grid;grid-template-columns:1fr;gap:18px;margin:40px 0}
+@media (min-width:760px){.why-grid{grid-template-columns:1fr 1fr}}
 .why-card{background:var(--cream);border-radius:22px;padding:26px 24px}
 .why-card .worry{display:block;font-weight:700;font-size:.95rem;color:var(--berry);margin-bottom:10px}
-.why-card h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(24px,2vw,30px);overflow-wrap:anywhere;line-height:.9;margin:0 0 10px}
+.why-card h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(26px,2.4vw,34px);overflow-wrap:normal;hyphens:none;line-height:.9;margin:0 0 10px}
 .why-card p{margin:0}
 .cta-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
 .cta-note{font-weight:700}
@@ -196,7 +197,7 @@ footer .fine{margin-top:28px;opacity:.85;font-size:.8rem}
 <section class="roamee" id="roamee" aria-labelledby="roamee-title">
   <div class="wrap">
     <h2 class="display" id="roamee-title">Meet Roamee</h2>
-    <p class="lede">One screen wasn't cutting it. So we made Roamee: two extra 15.6" Full HD screens that sit beside your laptop and turn it into a three-screen workspace, anywhere. See everything at once and get more done.</p>
+    <p class="lede">One screen wasn't cutting it. So we made Roamee: two extra 15.6" Full HD screens on the Halo Stand, one either side of your laptop, turning it into a three-screen workspace, anywhere. See everything at once and get more done.</p>
     <p class="hint" id="drag-hint">Drag to turn it around. Tap the dots to see how it works.</p>
 
     <div class="stage" id="stage">
@@ -208,7 +209,7 @@ footer .fine{margin-top:28px;opacity:.85;font-size:.8rem}
       <li><b>2 x 15.6"</b>Full HD screens</li>
       <li><b>13" to 16"</b>laptops, Mac and Windows</li>
       <li><b>USB-C</b>plug in and go</li>
-      <li><b>Folds flat</b>into its carry case</li>
+      <li><b>Nests together</b>into its carry case</li>
     </ul>
   </div>
 </section>
@@ -222,7 +223,7 @@ footer .fine{margin-top:28px;opacity:.85;font-size:.8rem}
       <article class="why-card"><span class="worry">"14 tabs, one tiny screen"</span><h3>See everything at once</h3><p>Your brief, your Canva and your inbox side by side. Less flipping, more done.</p></article>
       <article class="why-card"><span class="worry">"Will it work on my Mac?"</span><h3>Made to fit</h3><p>Fits 13" to 16" laptops, Mac and Windows, over USB-C. Base M1 to M4 MacBooks just add our Mac-Ready Set.</p></article>
       <article class="why-card"><span class="worry">"Won't it tip my laptop?"</span><h3>Steady as you like</h3><p>The Halo Stand sits behind your laptop and a kickstand carries the weight. Nothing clips on.</p></article>
-      <article class="why-card"><span class="worry">"Sounds fiddly"</span><h3>Unfold, plug in, go</h3><p>Set up in a minute. When you're done, it folds flat and slides into its carry case.</p></article>
+      <article class="why-card"><span class="worry">"Is it easy to set up?"</span><h3>Unfold, plug in, go</h3><p>Each screen has its own colour-tagged cable, so you always know what goes where. When you're done, the screens lift off and nest together, then slide into the carry case.</p></article>
     </div>
     <div class="cta-row"><button class="btn btn-maroon" data-open-signup>Join the High Flyers</button><span class="cta-note">Launch-only discount and first access.</span></div>
   </div>
@@ -237,7 +238,7 @@ footer .fine{margin-top:28px;opacity:.85;font-size:.8rem}
 
     <div class="perks">
       <div class="perk"><div class="num">01</div><h3>A launch-only discount</h3><p>High Flyers get a discount at launch that the public won't.</p></div>
-      <div class="perk"><div class="num">02</div><h3>Priority boarding</h3><p>First access to Roamee before it opens to everyone else.</p></div>
+      <div class="perk"><div class="num">02</div><h3>Priority boarding</h3><p>Your VIP week: first access to Roamee about one week before it opens to everyone else.</p></div>
       <div class="perk"><div class="num">03</div><h3>The inside line</h3><p>Behind-the-scenes updates from Shenea, and a say in what we make next.</p></div>
     </div>
 
@@ -260,7 +261,7 @@ footer .fine{margin-top:28px;opacity:.85;font-size:.8rem}
     <h2 class="display" id="faq-title">Questions, answered</h2>
     <div class="faq-list">
       <details><summary>What is Roamee?</summary>
-        <p>Two extra 15.6" Full HD screens that sit beside your laptop on our aluminium Halo Stand. Your laptop becomes a three-screen workspace at the café, the kitchen bench, the couch or the hotel desk.</p></details>
+        <p>Two extra 15.6" Full HD screens on our aluminium Halo Stand, one either side of your laptop. Your laptop becomes a three-screen workspace at the café, the kitchen bench, the couch or the hotel desk.</p></details>
       <details><summary>Will it work with my Mac?</summary>
         <p>Roamee works with Mac and Windows laptops from 13" to 16" over USB-C. One thing to know: base M1 to M4 MacBooks need the adapter in our Mac-Ready Set to run both screens. We'll make it easy to pick the right set at launch.</p></details>
       <details><summary>Will it tip my laptop over?</summary>
@@ -274,9 +275,9 @@ footer .fine{margin-top:28px;opacity:.85;font-size:.8rem}
       <details><summary>What if I don't love it?</summary>
         <p>Every Roamee comes with The 30-Day Roam Test: try it for 30 days, and if it's not for you, send it back for a refund. That's on top of your rights under Australian Consumer Law. Full terms at launch.</p></details>
       <details><summary>What's a High Flyer?</summary>
-        <p>Our waitlist VIP club. Join with your email, answer five quick questions, and you'll get first access plus a launch-only discount. Your answers help us build Roamee around how you actually work.</p></details>
+        <p>Our waitlist VIP club. Join with your email, answer five quick questions, and you'll get your VIP week (first access about a week before everyone else) plus a launch-only discount. Your answers help us build Roamee around how you actually work.</p></details>
       <details><summary>Will you spam me?</summary>
-        <p>Never. We'll email you with updates, your early access and your discount. Unsubscribe any time.</p></details>
+        <p>Never spam, just the good stuff: launch updates, behind the scenes, your early access and your discount. Unsubscribe anytime.</p></details>
     </div>
   </div>
 </section>
