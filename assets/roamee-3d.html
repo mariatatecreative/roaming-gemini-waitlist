@@ -361,6 +361,12 @@ function placeLabels(){
     const ok = showLabels && el.dataset.ok!=='0' && v1.z<1 && (def.at!=='laptop' || laptop.visible);
     el.classList.toggle('hide', !ok);
     el.style.left = ((v1.x+1)/2*w)+'px'; el.style.top = ((1-v1.y)/2*h)+'px';
+    /* keep the pop-up description inside the frame (phones especially) */
+    if (el.classList.contains('open')) { const tip = el.querySelector('.tip'), x = (v1.x+1)/2*w, y = (1-v1.y)/2*h;
+      const tw = Math.min(240, w - 16); tip.style.width = tw + 'px';
+      tip.style.left = Math.max(8 - x, Math.min(-8, w - 8 - tw - x)) + 'px';
+      const th = tip.offsetHeight || 90;
+      if (y + 22 + th > h - 8) { tip.style.top = 'auto'; tip.style.bottom = '22px'; } else { tip.style.top = '22px'; tip.style.bottom = 'auto'; } }
   });
 }
 
@@ -390,7 +396,9 @@ $('solid').addEventListener('click', e => { solid=!solid; e.currentTarget.setAtt
   lineMat.color.set(solid ? 0x6a3a32 : C.line); highlight(lit); dotMat.color.set(solid ? 0x8a8f99 : C.line); });
 
 function resize(){ const w=stage.clientWidth, h=stage.clientHeight; renderer.setSize(w,h,false); camera.aspect=w/h;
-  camera.fov = w < 520 ? 44 : 32; camera.updateProjectionMatrix(); }
+  /* keep the whole setup in frame on narrow (phone) screens: hold the horizontal field of view steady */
+  const hf = Math.atan(Math.tan(16*Math.PI/180)*1.6);
+  camera.fov = Math.min(70, Math.max(32, 2*Math.atan(Math.tan(hf)/camera.aspect)*180/Math.PI)); camera.updateProjectionMatrix(); }
 new ResizeObserver(resize).observe(stage); resize();
 
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;

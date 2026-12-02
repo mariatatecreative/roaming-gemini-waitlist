@@ -93,7 +93,7 @@ a{color:inherit}
 .roamee .hint{font-weight:700;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;margin-top:28px;color:var(--bubblegum);opacity:.85}
 .stage{position:relative;margin:20px auto 0;max-width:1100px;aspect-ratio:16/10;border-radius:22px;overflow:hidden}
 .stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:var(--maroon)}
-@media (max-width:700px){.stage{aspect-ratio:4/5}}
+@media (max-width:700px){.stage{aspect-ratio:5/4}}
 @media (prefers-reduced-motion:reduce){.btn:hover{transform:none}html{scroll-behavior:auto}}
 .stage iframe{pointer-events:none}
 .stage.live iframe{pointer-events:auto}
@@ -142,7 +142,7 @@ footer .fine{margin-top:28px;opacity:.85;font-size:.8rem}
 .overlay.open{display:flex}
 .modal{position:relative;width:100%;max-width:520px;max-height:calc(100svh - 32px);overflow:auto;background:var(--soft-cream);color:var(--maroon);border-radius:26px;padding:34px 28px 28px;box-shadow:0 30px 80px rgba(0,0,0,.35)}
 .modal .close{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:0;background:var(--cream);color:var(--maroon);font-size:22px;cursor:pointer}
-.modal h3{font-family:var(--display);font-weight:400;font-size:clamp(40px,9vw,58px);line-height:.88;margin:0 0 10px;text-transform:uppercase}
+.modal h3{padding-right:40px;font-family:var(--display);font-weight:400;font-size:clamp(40px,9vw,58px);line-height:.88;margin:0 0 10px;text-transform:uppercase}
 .modal p{margin:0 0 18px}
 .field{margin-bottom:12px}
 .field label{display:block;font-weight:700;font-size:.85rem;margin-bottom:6px}
@@ -167,7 +167,7 @@ footer .fine{margin-top:28px;opacity:.85;font-size:.8rem}
 .pass{background:var(--maroon);color:var(--bubblegum);border-radius:20px;overflow:hidden;margin:6px 0 18px}
 .pass-top{padding:18px 20px 14px;display:flex;justify-content:space-between;align-items:center}
 .pass-top img{height:22px;width:auto}
-.pass-top span{font-weight:700;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase}
+.pass-top span{white-space:nowrap;font-weight:700;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase}
 .pass-mid{padding:4px 20px 16px;display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .pass-mid small{display:block;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
 .pass-mid b{font-size:1.05rem}
@@ -213,7 +213,7 @@ footer .fine{margin-top:28px;opacity:.85;font-size:.8rem}
   <div class="wrap">
     <h2 class="display" id="roamee-title">Meet Roamee</h2>
     <p class="lede">One screen wasn't cutting it. So we made Roamee: two extra 15.6" Full HD screens on the Halo Stand, one either side of your laptop, turning it into a three-screen workspace, anywhere. See everything at once and get more done.</p>
-    <p class="hint" id="drag-hint">Tap to explore. Drag to turn it, pinch, scroll or use + and − to zoom (double-tap zooms in), tap a side screen to flip it to portrait, and tap the dots to see how it works.</p>
+    <p class="hint" id="drag-hint">Tap to explore. Drag to turn it, pinch or use + and − to zoom, tap a screen to flip it, and tap the dots for details.</p>
 
     <div class="stage" id="stage">
       <!-- Interactive 3D model (rough first pass). Edit hotspot text in assets/roamee-3d.html (HOTSPOTS array). -->
