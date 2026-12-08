@@ -115,13 +115,12 @@ body.embed .app{grid-template-columns:1fr;grid-template-rows:1fr}
 {
 /* ---- Hotspots: edit text here. 'at' names an anchor in the model. ---- */
 const HOTSPOTS = [
-  {id:'stand', at:'plate', label:'Halo Stand',    tip:'The whole mount: frame, swivel arms, kickstand and kick plate. Solid aluminium, and it stands behind your laptop. Nothing clips onto the laptop.'},
-  {id:'arms',  at:'armR',  label:'Swivel arms',   tip:'Each screen sits on its own arm. The arms swing out up to 235°, so you angle each screen your way.'},
-  {id:'turn',  at:'hubL',  label:'Turns to portrait', tip:'Each screen turns on a hub from landscape (0°) to portrait (90°). Great for socials and docs.'},
-  {id:'extend',at:'extR',  label:'Stretches to fit', tip:'The frame slides wider or narrower, so it fits laptops from 13" to 16". Try the laptop size slider.'},
-  {id:'kick',  at:'kick',  label:'Kickstand',     tip:'Swings out of the back of the Halo Stand, like the leg on a photo frame. It carries the weight, so your laptop never tips.'},
-  {id:'kplate',at:'kplate',label:'Kick plate',    tip:'The flat foot on the end of the kickstand. It sits flat on the table to keep everything steady.'},
-  {id:'laptop',at:'laptop',label:'Your laptop',   tip:'Fits 13" to 16" laptops, Mac and Windows. Plug in over USB-C.'},
+  {id:'stand', at:'plate', label:'Halo Stand',    tip:'The whole mount: the frame, the sliding rails, the swivel arms and the kickstand. It stands behind your laptop. Nothing clips onto the laptop.'},
+  {id:'arms',  at:'armR',  label:'Swivel arms',   tip:'Each screen hangs off its own arm at the side of the stand. The arms swing up to 235°, so you angle each screen your way.'},
+  {id:'turn',  at:'hubL',  label:'Turns to portrait', tip:'Each screen turns on a round hub from landscape (0°) to portrait (90°). Great for socials and docs. Tap a screen to try it.'},
+  {id:'extend',at:'extR',  label:'Stretches to fit', tip:'Slotted rails slide out to make the stand wider (pull to open, push to lock), so it fits laptops from 13" to 16". Try the laptop size slider.'},
+  {id:'kick',  at:'kick',  label:'Kickstand',     tip:'A big flat plate that swings out of the back of the Halo Stand and rests on the table, like the leg on a photo frame. It carries the weight, so your laptop never tips.'},
+  {id:'laptop',at:'laptop',label:'Your laptop',   tip:'Fits 13" to 16" laptops, Mac and Windows. Plug in over USB-C, with colour-tagged cables so you know what goes where.'},
   {id:'nest',  at:'stack', label:'Nests together', tip:'The screens lift off the Halo Stand and nest together screen to screen, then slide into the carry case.'}
 ];
 const P = new URLSearchParams(location.search);
@@ -130,7 +129,7 @@ if (P.get('embed') === '1') document.body.classList.add('embed');
 const C = {bg:0x44100E, line:0xCE2E1F, fill:0x44100E};
 const D = a => a*Math.PI/180;
 const LAP_W=31, LAP_D=21.5, LAP_T=1.5, LID_H=20.5, LID_T=0.6;
-const PW=29, PH=21, PT=0.8, SW=36, SH=22.6, ST=0.9, ARM=18.6, LID_TILT=14;
+const PW=29, PH=17, PT=1.2, SW=36, SH=22.6, ST=0.9, ARM=18.6, LID_TILT=14;
 const STAND_TILT = D(LID_TILT+2);
 
 const stage = document.getElementById('stage');
@@ -156,6 +155,9 @@ const solids = {
   rose: new THREE.MeshStandardMaterial({color:0xD7B4A2, metalness:.55, roughness:.35, polygonOffset:true, polygonOffsetFactor:1, polygonOffsetUnits:1}),
   carbon: new THREE.MeshStandardMaterial({color:0x2a2626, metalness:.2, roughness:.6, polygonOffset:true, polygonOffsetFactor:1, polygonOffsetUnits:1}),
   alu: new THREE.MeshStandardMaterial({color:0xBDB3AA, metalness:.6, roughness:.35, polygonOffset:true, polygonOffsetFactor:1, polygonOffsetUnits:1}),
+  glass: new THREE.MeshStandardMaterial({color:0x141313, metalness:.1, roughness:.15, polygonOffset:true, polygonOffsetFactor:-1, polygonOffsetUnits:-1}),
+  red: new THREE.MeshStandardMaterial({color:0xD8322A, roughness:.6}),
+  green: new THREE.MeshStandardMaterial({color:0x3BAA4A, roughness:.6}),
   laptop: new THREE.MeshStandardMaterial({color:0x8d8a88, metalness:.4, roughness:.45, polygonOffset:true, polygonOffsetFactor:1, polygonOffsetUnits:1})
 };
 const meshes = [], decals = [];
@@ -219,63 +221,71 @@ lines(lid, screenUI(LAP_W,LID_H,.02).map(p=>p.map(([x,y,z])=>[x,y+LID_H/2,z])));
 grain(lid, LAP_W, LID_H, .03, LID_H/2);
 anchor('laptop', laptop, -LAP_W/2+5, LAP_T, 16);
 
-/* ---- Halo Stand: frame (centre panel + sliding side rails), kickstand + kick plate, swivel arms ---- */
+/* ---- Halo Stand (from the sample photos): black ribbed main body + a side housing that slides out
+   on two pairs of slotted rails; a short swivel arm and round hub at each outer edge; a big flat
+   kickstand plate hinged off the back ---- */
 building = 'stand';
-const CW = 22;                                   // fixed centre panel width
+const MW = 22, HW = 5;                            // main body width, side housing width
 const plate = new THREE.Group(); plate.position.set(0,0,-2.2); scene.add(plate);
-box(plate, -CW/2,CW/2, 0,PH, -PT,0, 'carbon');                   // centre panel
-box(plate, -1.6,1.6, 3,PH-1, -PT-.7,-PT, 'alu');                 // spine
-cyl(plate, 2.2, .5, 'z', 0, 12.5, -PT-.95, 'alu', 28);           // centre hub disc
-const RAIL_Y = 12.5;
-box(plate, -CW/2+1,CW/2-1, RAIL_Y-1.1,RAIL_Y+1.1, -PT-1.6,-PT-.7, 'alu');   // outer rail sleeve
-const ext = {};
-[-1,1].forEach(sx => {
-  const g = new THREE.Group(); plate.add(g);
-  // inner rail slides out of the sleeve; end cap carries the arm hinge
-  if (sx>0) box(g, -9,0, RAIL_Y-.75,RAIL_Y+.75, -PT-1.45,-PT-.85, 'alu');
-  else      box(g, 0,9, RAIL_Y-.75,RAIL_Y+.75, -PT-1.45,-PT-.85, 'alu');
-  box(g, -1,1, 3,PH-2, -PT-1.6,-PT+.2, 'alu');                    // end cap (side frame)
-  ext[sx] = g;
+const mainG = new THREE.Group(), housing = new THREE.Group(); plate.add(mainG, housing);
+// main body (origin at its left edge)
+box(mainG, 0,MW, 0,PH, -PT,0, 'carbon');
+{ const z=-PT-.02, ribs=[rect(MW-14,2.6,MW-2.2,PH-2.6,z)];
+  for (let x=MW-13; x<MW-2.5; x+=1.1) ribs.push([[x,3.2,z],[x,PH-3.2,z]]);
+  ribs.push(rect(.8,2.6,MW-15.2,PH-2.6,z)); lines(mainG, ribs); }
+// side housing (origin at its right edge), slightly thicker
+box(housing, -HW,0, 0,PH, -PT-.3,.15, 'carbon');
+// two pairs of slotted rails fixed to the housing, sliding into the main body
+[3.2, PH-3.2].forEach(y => {
+  [-.75,.75].forEach(dy => box(housing, -.5,13, y+dy-.35,y+dy+.35, -PT*.75,-PT*.25, 'carbon'));
 });
-const HY = PH*0.6, KL = 13.5;
-cyl(plate, .6, 12, 'x', 0, HY, -PT-.7, 'alu');                   // kickstand hinge pin
-const kick = new THREE.Group(); kick.position.set(0,HY,-PT-.7); plate.add(kick);
-box(kick, -5.5,5.5, -KL,0, -.45,0, 'alu');                       // kickstand leg
-const kplate = new THREE.Group(); kplate.position.set(0,-KL,-.2); kick.add(kplate);
-box(kplate, -7,7, -.25,.25, -6,0, 'carbon');                    // kick plate (foot)
-cyl(kplate, .45, 11.5, 'x', 0, 0, 0, 'alu');                     // foot hinge
-anchor('plate', plate, -6, PH-2.5, 0); anchor('kick', kick, 0,-KL*.5,-.45); anchor('kplate', kplate, 6.5, .25, -5.5);
-let KICK_OPEN = D(30);
+// kickstand: one big flat plate hinged near the top of the main body's back
+const KW = 15, KL = 15.5, HY = PH-1.5;
+cyl(mainG, .55, KW+1, 'x', MW-8.5, HY, -PT-.55, 'alu');
+const kick = new THREE.Group(); kick.position.set(MW-8.5,HY,-PT-.55); mainG.add(kick);
+box(kick, -KW/2,KW/2, -KL,0, -.45,0, 'alu');
+lines(kick, [[[-2.5,-4,-.47],[2.5,-4,-.47],[2.5,-5.6,-.47],[-2.5,-5.6,-.47],[-2.5,-4,-.47]]]);
+// swivel arms: knuckle hinge at each outer edge, short round arm, round turn hub
+const ARM_Y = PH-4, BR = 6;
 const arms = {};
 [-1,1].forEach(sx => {
-  const a = new THREE.Group(); a.position.set(0,RAIL_Y,-PT-.3); ext[sx].add(a);
-  cyl(a, .85, ARM, 'x', sx*ARM/2, 0, 0, 'alu');                  // cylinder arm
-  cyl(a, 1.15, 5, 'y', 0, 0, 0, 'alu');                           // hinge knuckle
-  const hub = new THREE.Group(); hub.position.set(sx*ARM,0,.5); a.add(hub);
-  cyl(hub, 2.6, .7, 'z', 0, 0, .35, 'alu', 28);                    // turn-to-portrait hub
-  cyl(hub, 1.1, .9, 'x', 0, 0, -.2, 'alu');                        // arm-to-hub joint
-  const mount = new THREE.Object3D(); mount.position.set(0,0,.7); hub.add(mount);
+  const a = new THREE.Group(); a.position.set(sx<0 ? -HW : MW, ARM_Y, -PT/2); (sx<0 ? housing : mainG).add(a);
+  cyl(a, .95, 6, 'y', 0, 0, 0, 'alu');                             // hinge knuckle
+  cyl(a, 1.1, BR, 'x', sx*BR/2, 0, 0, 'alu');                      // round arm
+  const hub = new THREE.Group(); hub.position.set(sx*BR, 0, 1.2); a.add(hub);
+  cyl(hub, 1.1, 1.2, 'z', 0, 0, -.6, 'alu');                       // arm-to-hub post
+  cyl(hub, 2.8, .6, 'z', 0, 0, .3, 'alu', 32);                     // turn-to-portrait hub
+  const mount = new THREE.Object3D(); mount.position.set(0,0,.6); hub.add(mount);
   arms[sx] = {a, hub, mount};
 });
-anchor('armR', arms[1].a, ARM*.7, .85, 0); anchor('hubL', arms[-1].hub, 0, 2.6, .35); anchor('extR', ext[1], 0, PH-2, -PT-1);
+anchor('plate', mainG, MW*.45, PH-1, 0); anchor('kick', kick, KW/2-2, -KL*.65, -.45); anchor('kplate', kick, 0, -KL+1, -.45);
+anchor('armR', arms[1].a, BR*.5, 1.1, 0); anchor('hubL', arms[-1].hub, 0, 2.8, .3); anchor('extR', housing, 6, PH-3.2+1.1, -PT*.25);
 building = null;
+const ext = {'-1':housing, '1':mainG};
 
 /* laptop size: 13" to 16" sets laptop width and how far the rails slide out */
 function setSize(inch){
-  const LW = lerp(29.5, 35.6, (inch-13)/3);
+  const t = (inch-13)/3, LW = lerp(29.5, 35.6, t);
   laptop.scale.x = LW/31;
-  const half = LW/2 - 1;
-  ext[-1].position.x = -half; ext[1].position.x = half;
-  // kickstand angle that puts the foot on the table when standing (independent of size)
+  const gap = lerp(2, 9, t), total = HW + gap + MW, left = -total/2;
+  housing.position.x = left + HW; mainG.position.x = left + HW + gap;
 }
+let KICK_OPEN = D(30);
 { plate.rotation.x = -STAND_TILT; for (let a=0;a<90;a+=.25){ kick.rotation.x=D(a); plate.updateMatrixWorld(true);
     const f=new THREE.Vector3(0,-KL,0).applyMatrix4(kick.matrixWorld); if(f.y>=.25){KICK_OPEN=D(a);break;} } }
 
-/* ---- screens (free objects, flown between the stack and their mounts) ---- */
+/* ---- screens: rose gold front + bezel, carbon back, mount pad with colour-tagged cables ---- */
+const SCR_OFF = SW/2 - 4;          // hub sits 4cm in from the screen's inner edge
 const screens = {};
 [-1,1].forEach(sx => {
   const s = new THREE.Group(); scene.add(s);
-  box(s, -SW/2,SW/2, -SH/2,SH/2, 0,ST, 'rose');
+  box(s, -SW/2,SW/2, -SH/2,SH/2, ST*.45,ST, 'rose');
+  box(s, -SW/2,SW/2, -SH/2,SH/2, 0,ST*.45, 'carbon');
+  box(s, -SW/2+.9,SW/2-.9, -SH/2+.9,SH/2-.9, ST,ST+.01, 'glass');   // display glass inside the rose gold bezel
+  const px = -sx*SCR_OFF;
+  { const e1 = px - sx*3.5, e2 = px + sx*11; box(s, Math.min(e1,e2),Math.max(e1,e2), -4,4, -.45,0, 'carbon'); }   // mount pad
+  box(s, px+1.5,px+2.3, -5.2,-3.5, -.6,-.1, 'red');                 // colour-tagged cable plugs
+  box(s, px+3,px+3.8, -5.2,-3.5, -.6,-.1, 'green');
   lines(s, screenUI(SW,SH,ST+.02)); grain(s, SW, SH, ST+.03);
   screens[sx] = s;
 });
@@ -293,7 +303,6 @@ function pose(){
   plate.rotation.x = lerp(-D(90), -STAND_TILT, standUp);     // lying flat backwards -> standing
   plate.position.set(lerp(50,0,standUp), lerp(2.1,0,standUp), lerp(8.5,-2.2,standUp));
   kick.rotation.x = lerp(0, KICK_OPEN, kickT);
-  kplate.rotation.x = -(plate.rotation.x + kick.rotation.x) * kickT;   // folds flush, then sits flat on the table
   setSize(st.size);
   [-1,1].forEach(sx => {
     const folded = D(180), open = D(st.wing);
@@ -304,8 +313,8 @@ function pose(){
     // target: on its mount (with portrait turn + lift)
     const p = st.portrait[sx];
     const tm = new THREE.Matrix4().copy(arms[sx].mount.matrixWorld)
-      .multiply(new THREE.Matrix4().makeTranslation(0, 6.5*p, 0))
-      .multiply(new THREE.Matrix4().makeRotationZ(-sx*D(90)*p));
+      .multiply(new THREE.Matrix4().makeRotationZ(sx*D(90)*p))
+      .multiply(new THREE.Matrix4().makeTranslation(sx*SCR_OFF, 0, 0));
     tm.decompose(v2,q2,sc);
     // packed: screens nested together screen to screen, beside the laptop
     const i = sx<0 ? 0 : 1;
@@ -323,9 +332,9 @@ function pose(){
 const STEPS = [
   [0, 'Packed away', 'The screens are lifted off and nested together screen to screen, with the Halo Stand tucked away. It all slides into the carry case.'],
   [.08,'1. Stand it up', 'Lift the screens off and stand the Halo Stand up behind your laptop.'],
-  [.3, '2. Kickstand out', 'Swing the kickstand out of the back. Its kick plate sits flat on the table, like the leg on a photo frame, and carries the weight.'],
+  [.3, '2. Kickstand out', 'Swing the kickstand plate out of the back. It rests on the table, like the leg on a photo frame, and carries the weight.'],
   [.45,'3. Swing the arms', 'The swivel arms swing out from each side of the stand.'],
-  [.6, '4. Click the screens on', 'Each screen pops onto its arm (L and R). Plug in over USB-C.'],
+  [.6, '4. Click the screens on', 'Each screen clicks onto the round hub on its arm (L and R). Plug in with the colour-tagged cables.'],
   [.999,'Ready to roam', 'Three screens, more done. Angle each one your way, or turn it to portrait.']
 ];
 const stepEl = document.getElementById('step'), uV = document.getElementById('unfoldV');
@@ -397,7 +406,7 @@ $('laptopB').addEventListener('click', e => { laptop.visible=!laptop.visible; e.
 let solid=false;
 $('solid').addEventListener('click', e => { solid=!solid; e.currentTarget.setAttribute('aria-pressed', solid);
   meshes.forEach(m => m.material = solid ? solids[m.userData.kind] : (m.userData.stand ? standFlat : flat));
-  lineMat.color.set(solid ? 0x6a3a32 : C.line); highlight(lit); dotMat.color.set(solid ? 0x8a8f99 : C.line); });
+  lineMat.color.set(solid ? 0x6a3a32 : C.line); highlight(lit); dotMat.visible = !solid; });
 
 function resize(){ const w=stage.clientWidth, h=stage.clientHeight; renderer.setSize(w,h,false); camera.aspect=w/h;
   /* keep the whole setup in frame on narrow (phone) screens: hold the horizontal field of view steady */
