@@ -602,7 +602,7 @@ addEventListener("scroll", () => {
   if (!r || !f) return;
   r.addEventListener("input", () => {
     out.textContent = r.value + '"';
-    try { f.contentWindow.roamee && f.contentWindow.roamee.setSize(+r.value); } catch(e) {}
+    f.contentWindow.postMessage({roamee:{cmd:"setSize", args:[+r.value]}}, "*");
   });
 })();
 
@@ -611,23 +611,22 @@ addEventListener("scroll", () => {
 (() => {
   const stg = $("#stage"), f = $("#roamee-frame"), cover = $("#stage-cover");
   if (!stg || !f) return;
-  const R = () => { try { return f.contentWindow; } catch(e) { return null; } };
+  const send = (cmd, ...args) => f.contentWindow.postMessage({roamee:{cmd, args}}, "*");  /* works cross-origin too */
   const live = on => stg.classList.toggle("live", on);
   cover.addEventListener("click", () => live(true));
   stg.addEventListener("mouseleave", () => { if (!matchMedia("(pointer:coarse)").matches) live(false); });
   new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) live(false); }), {threshold:.1}).observe(stg);
-  const zoom = k => { live(true); const w = R(); if (!w) return;
-    try { if (w.__roameeZoom) w.__roameeZoom(k); } catch(e) {} };
+  const zoom = k => { live(true); send("zoom", k); };
   $("#z-in").addEventListener("click", () => zoom(0.8));
   $("#z-out").addEventListener("click", () => zoom(1.25));
-  $("#demo-setup").addEventListener("click", () => { try { R().roamee.play(); } catch(e) {} });
-  $("#demo-pack").addEventListener("click", () => { try { R().roamee.pack(); } catch(e) {} });
+  $("#demo-setup").addEventListener("click", () => send("play"));
+  $("#demo-pack").addEventListener("click", () => send("pack"));
   const pb = $("#portrait");
   pb.addEventListener("click", () => { const on = pb.getAttribute("aria-pressed") !== "true"; pb.setAttribute("aria-pressed", on);
-    const w = R(); try { w.roamee.setPortrait(-1, on); w.roamee.setPortrait(1, on); } catch(e) {} });
+    send("setPortrait", -1, on); send("setPortrait", 1, on); });
   const hb = $("#stand-hl");
   hb.addEventListener("click", () => { const on = hb.getAttribute("aria-pressed") !== "true"; hb.setAttribute("aria-pressed", on);
-    try { R().roamee.highlightStand(on); } catch(e) {} });
+    send("highlightStand", on); });
 })();
 
 if (DEMO){ const f=document.createElement("div"); f.className="demo-flag"; f.textContent="Preview mode: sign-ups aren't saved until the Klaviyo key is added."; document.body.appendChild(f); }

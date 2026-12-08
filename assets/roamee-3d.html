@@ -462,6 +462,11 @@ if (document.body.classList.contains('embed')) { stage.appendChild(stepEl); step
 function demo(target){ if (target>=1 && st.u>.99) st.u=0; if (target<=0 && st.u<.01) st.u=1; runTo(target);
   stepEl.classList.add('show'); clearTimeout(ovTimer);
   const done=()=>{ if (anim) { ovTimer=setTimeout(done,300); return; } ovTimer=setTimeout(()=>stepEl.classList.remove('show'),3500); }; ovTimer=setTimeout(done,600); }
-window.roamee = {play:()=>demo(1), pack:()=>demo(0), setSize:i=>{st.size=clamp(i,13,16); $('size').value=st.size; pose();}, highlightStand:on=>highlight(!!on), setUnfold:u=>{anim=null; st.u=clamp(u); $('unfold').value=Math.round(st.u*1000); pose();}, view, setPortrait:(sx,on)=>{st.pTarget[sx]=on?1:0;}};
+window.roamee = {play:()=>demo(1), pack:()=>demo(0), setSize:i=>{st.size=clamp(i,13,16); $('size').value=st.size; pose();}, highlightStand:on=>highlight(!!on), setUnfold:u=>{anim=null; st.u=clamp(u); $('unfold').value=Math.round(st.u*1000); pose();}, view, setPortrait:(sx,on)=>{st.pTarget[sx]=on?1:0;}, zoom:k=>window.__roameeZoom && window.__roameeZoom(k)};
+/* roameeBridge: lets a host page on ANY domain (e.g. a Shopify theme) drive the viewer in an iframe:
+   iframe.contentWindow.postMessage({roamee:{cmd:'play', args:[]}}, '*')
+   cmds: play, pack, setSize(13..16), highlightStand(bool), setUnfold(0..1), view('front'|'angle'|'side'|'back'), setPortrait(-1|1, bool), zoom(k: <1 in, >1 out) */
+window.addEventListener('message', e => { const m = e.data && e.data.roamee; if (!m || typeof m.cmd !== 'string') return;
+  const fn = window.roamee[m.cmd]; if (typeof fn === 'function') fn.apply(null, Array.isArray(m.args) ? m.args.slice(0,2) : []); });
 }
 </script>
