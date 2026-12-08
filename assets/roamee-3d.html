@@ -246,17 +246,19 @@ const kick = new THREE.Group(); kick.position.set(MW-8.5,HY,-PT-.55); mainG.add(
 box(kick, -KW/2,KW/2, -KL,0, -.45,0, 'alu');
 lines(kick, [[[-2.5,-4,-.47],[2.5,-4,-.47],[2.5,-5.6,-.47],[-2.5,-5.6,-.47],[-2.5,-4,-.47]]]);
 // swivel arms: knuckle hinge at each outer edge, short round arm, round turn hub
-const ARM_Y = PH-4, BR = 6;
+const ARM_Y = PH-4, BR = 14.2;                     // hub sits at the outer end of the screen's mount pad
+const PORT_OUT = 6;                                // portrait: arm extends this far so screens clear the laptop
 const arms = {};
 [-1,1].forEach(sx => {
   const a = new THREE.Group(); a.position.set(sx<0 ? -HW : MW, ARM_Y, -PT/2); (sx<0 ? housing : mainG).add(a);
   cyl(a, .95, 6, 'y', 0, 0, 0, 'alu');                             // hinge knuckle
-  cyl(a, 1.1, BR, 'x', sx*BR/2, 0, 0, 'alu');                      // round arm
+  const armG = new THREE.Group(); a.add(armG);
+  cyl(armG, 1.1, BR, 'x', sx*BR/2, 0, 0, 'alu');                   // round arm (scaled along x in portrait)
   const hub = new THREE.Group(); hub.position.set(sx*BR, 0, 1.2); a.add(hub);
   cyl(hub, 1.1, 1.2, 'z', 0, 0, -.6, 'alu');                       // arm-to-hub post
   cyl(hub, 2.8, .6, 'z', 0, 0, .3, 'alu', 32);                     // turn-to-portrait hub
   const mount = new THREE.Object3D(); mount.position.set(0,0,.6); hub.add(mount);
-  arms[sx] = {a, hub, mount};
+  arms[sx] = {a, armG, hub, mount};
 });
 anchor('plate', mainG, MW*.45, PH-1, 0); anchor('kick', kick, KW/2-2, -KL*.65, -.45); anchor('kplate', kick, 0, -KL+1, -.45);
 anchor('armR', arms[1].a, BR*.5, 1.1, 0); anchor('hubL', arms[-1].hub, 0, 2.8, .3); anchor('extR', housing, 6, PH-3.2+1.1, -PT*.25);
@@ -275,7 +277,7 @@ let KICK_OPEN = D(30);
     const f=new THREE.Vector3(0,-KL,0).applyMatrix4(kick.matrixWorld); if(f.y>=.25){KICK_OPEN=D(a);break;} } }
 
 /* ---- screens: rose gold front + bezel, carbon back, mount pad with colour-tagged cables ---- */
-const SCR_OFF = SW/2 - 4;          // hub sits 4cm in from the screen's inner edge
+const SCR_OFF = SW/2 - 12.2;       // hub sits at the outer end of the mount pad (12.2cm in from the screen's inner edge)
 const screens = {};
 [-1,1].forEach(sx => {
   const s = new THREE.Group(); scene.add(s);
@@ -283,9 +285,10 @@ const screens = {};
   box(s, -SW/2,SW/2, -SH/2,SH/2, 0,ST*.45, 'carbon');
   box(s, -SW/2+.9,SW/2-.9, -SH/2+.9,SH/2-.9, ST,ST+.01, 'glass');   // display glass inside the rose gold bezel
   const px = -sx*SCR_OFF;
-  { const e1 = px - sx*3.5, e2 = px + sx*11; box(s, Math.min(e1,e2),Math.max(e1,e2), -4,4, -.45,0, 'carbon'); }   // mount pad
-  box(s, px+1.5,px+2.3, -5.2,-3.5, -.6,-.1, 'red');                 // colour-tagged cable plugs
-  box(s, px+3,px+3.8, -5.2,-3.5, -.6,-.1, 'green');
+  { const e1 = px - sx*11.7, e2 = px + sx*2.8; box(s, Math.min(e1,e2),Math.max(e1,e2), -4,4, -.45,0, 'carbon'); }   // mount pad (hub circle flush with its outer end)
+  const cx0 = px - sx*8.2;                                         // cable plugs stay where they were on the screen
+  box(s, cx0+1.5,cx0+2.3, -5.2,-3.5, -.6,-.1, 'red');               // colour-tagged cable plugs
+  box(s, cx0+3,cx0+3.8, -5.2,-3.5, -.6,-.1, 'green');
   lines(s, screenUI(SW,SH,ST+.02)); grain(s, SW, SH, ST+.03);
   screens[sx] = s;
 });
@@ -307,6 +310,8 @@ function pose(){
   [-1,1].forEach(sx => {
     const folded = D(180), open = D(st.wing);
     arms[sx].a.rotation.y = -sx*lerp(folded, open, armT);
+    const ext = BR + PORT_OUT*st.portrait[sx];                     // portrait: slide the screen outward, arm follows
+    arms[sx].armG.scale.x = ext/BR; arms[sx].hub.position.x = sx*ext;
   });
   scene.updateMatrixWorld(true);
   [-1,1].forEach(sx => {
