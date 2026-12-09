@@ -69,6 +69,50 @@ a{color:inherit}
 .cta-row{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
 .cta-note{font-weight:700}
 
+/* ---------- WHICH ROAM SET QUIZ (rough first pass; girly-mag flowchart, nested) ---------- */
+.quiz{background:var(--maroon);color:var(--bubblegum);padding:clamp(56px,8vw,100px) 0;position:relative;overflow:hidden;overflow:clip}
+.quiz .pill{background:var(--bubblegum);color:var(--maroon);transform:rotate(-3deg);margin-bottom:14px}
+.quiz h2{font-size:clamp(40px,6.4vw,92px);color:var(--bubblegum);max-width:15ch}
+.quiz .lede{max-width:48ch;font-size:1.1rem;margin:16px 0 0}
+.qz-head{display:flex;flex-wrap:wrap;gap:24px 40px;align-items:center;justify-content:space-between;position:relative;z-index:1}
+.qz-toggle{background:var(--bubblegum);color:var(--maroon)}
+.qz-toggle .plus{display:inline-flex;width:1.6em;height:1.6em;border-radius:50%;background:var(--maroon);color:var(--bubblegum);align-items:center;justify-content:center;font-size:1.1em;transition:transform .2s}
+.qz-toggle[aria-expanded="true"] .plus{transform:rotate(45deg)}
+.qz-card{position:relative;z-index:1;background:var(--cream);color:var(--maroon);border-radius:22px;padding:clamp(20px,3vw,36px);margin-top:32px;max-width:860px}
+.qz-card[hidden]{display:none}
+.qz-card h3{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(30px,3.6vw,46px);line-height:.9;margin:0}
+.qz-card .sub{color:var(--berry);margin:8px 0 0;font-size:.95rem}
+.qz-start{display:inline-block;font-family:var(--display);text-transform:uppercase;background:var(--maroon);color:var(--bubblegum);padding:.35em .8em .25em;font-size:22px;transform:rotate(-6deg);margin:22px 0 0 -6px;box-shadow:4px 4px 0 var(--cherry)}
+.qz-flow{display:flex;flex-direction:column;align-items:center;margin-top:6px}
+.qz-bub{width:clamp(170px,30vw,210px);aspect-ratio:1;border-radius:50%;background:var(--soft-cream);border:3px solid var(--maroon);box-shadow:6px 6px 0 var(--maroon);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18px}
+.qz-bub b{font-family:var(--display);font-weight:400;font-size:30px;line-height:.9}
+.qz-bub span{font-weight:700;font-size:1.05rem;line-height:1.2;margin-top:6px}
+.qz-bub small{display:block;color:var(--berry);font-size:.8rem;margin-top:6px;line-height:1.25}
+.qz-arrow{width:0;height:34px;border-left:3px dashed var(--berry);position:relative;margin:6px 0}
+.qz-arrow::after{content:"";position:absolute;left:-9px;bottom:-4px;border:7.5px solid transparent;border-top:11px solid var(--berry)}
+.qz-arrow.on{border-left-style:solid;border-left-color:var(--maroon)}
+.qz-arrow.on::after{border-top-color:var(--maroon)}
+.qz-tags{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:18px}
+.qz-tag{font:700 .95rem/1 var(--body);border-radius:10px;padding:.75em 1.05em;border:2px solid var(--maroon);background:var(--soft-cream);color:var(--maroon);cursor:pointer;transform:rotate(var(--r,0deg));transition:transform .15s}
+.qz-tag:hover{transform:rotate(var(--r,0deg)) translateY(-2px)}
+.qz-tag[aria-pressed="true"]{background:var(--maroon);color:var(--bubblegum)}
+.qz-tip{font-size:.9rem;color:var(--berry);text-align:center;max-width:36ch;margin:12px auto 0}
+.qz-step[hidden]{display:none}
+.qz-step{display:flex;flex-direction:column;align-items:center;width:100%}
+.qz-results{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;max-width:640px}
+.qz-res{border:3px dashed var(--berry);border-radius:16px;padding:18px 16px;background:var(--soft-cream);color:var(--maroon);position:relative}
+.qz-res h4{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(22px,2.6vw,30px);line-height:.9;margin:0 0 8px;padding-right:26px}
+.qz-res p{margin:0;font-size:.95rem}
+.qz-res .you{display:none;font-weight:700;font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
+.qz-res svg{position:absolute;right:12px;top:14px;width:22px;height:22px}
+.qz-res.on{border:3px solid var(--maroon);box-shadow:6px 6px 0 var(--maroon)}
+.qz-res.on .you{display:block}
+.qz-res.mac.on{background:var(--bubblegum)}
+.qz-end{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:center;margin-top:22px}
+.qz-again{background:none;border:0;color:var(--maroon);font:700 .95rem var(--body);text-decoration:underline;cursor:pointer;padding:.5em}
+.qz-link{color:var(--maroon);font-weight:700;white-space:nowrap}
+@media (max-width:560px){.qz-results{grid-template-columns:1fr}}
+
 /* ---------- HIGH FLYERS ---------- */
 .flyers{background:var(--bubblegum);padding:clamp(64px,10vw,120px) 0;position:relative;overflow:hidden}
 .flyers .eyebrow{font-weight:700;letter-spacing:.14em;text-transform:uppercase;font-size:.8rem;color:var(--maroon)}
@@ -242,7 +286,7 @@ footer .fine{margin-top:28px;opacity:.85;font-size:.8rem}
       <li><b>2 x 15.6"</b>Full HD screens</li>
       <li><b>13" to 16"</b>laptops, Mac and Windows</li>
       <li><b>USB-C</b>plug in and go</li>
-      <li><b>Nests together</b>into its carry case</li>
+      <li><b>Nests together</b>into its carry bag</li>
     </ul>
   </div>
 </section>
@@ -254,11 +298,65 @@ footer .fine{margin-top:28px;opacity:.85;font-size:.8rem}
     <p class="lede">Café, kitchen bench, couch, hotel desk. Wherever you open your laptop, Roamee turns it into a proper setup.</p>
     <div class="why-grid">
       <article class="why-card"><span class="worry">"14 tabs, one tiny screen"</span><h3>See everything at once</h3><p>Your brief, your Canva and your inbox side by side. Less flipping, more done.</p></article>
-      <article class="why-card"><span class="worry">"Will it work on my Mac?"</span><h3>Made to fit</h3><p>Fits 13" to 16" laptops, Mac and Windows, over USB-C. Base M1 to M4 MacBooks just add our Mac-Ready Set.</p></article>
+      <article class="why-card"><span class="worry">"Will it work on my Mac?"</span><h3>Made to fit</h3><p>Fits 13" to 16" laptops, Mac and Windows, over USB-C. Base M1 to M4 MacBooks just add our Mac-Ready Set. <a href="#quiz" class="qz-link">Not sure? Take the quiz</a></p></article>
       <article class="why-card"><span class="worry">"Won't it tip my laptop?"</span><h3>Steady as you like</h3><p>The Halo Stand sits behind your laptop and a kickstand carries the weight. Nothing clips on.</p></article>
-      <article class="why-card"><span class="worry">"Is it easy to set up?"</span><h3>Unfold, plug in, go</h3><p>Each screen has its own colour-tagged cable, so you always know what goes where. When you're done, the screens lift off and nest together, then slide into the carry case.</p></article>
+      <article class="why-card"><span class="worry">"Is it easy to set up?"</span><h3>Unfold, plug in, go</h3><p>Each screen has its own colour-tagged cable, so you always know what goes where. When you're done, the screens lift off and nest together, then slide into the carry bag.</p></article>
     </div>
     <div class="cta-row"><button class="btn btn-maroon" data-open-signup>Join the High Flyers</button><span class="cta-note">Launch-only discount and first access.</span></div>
+  </div>
+</section>
+
+<!-- ======================= WHICH ROAM SET QUIZ (rough first pass) =======================
+     Nested flowchart quiz, closed by default. Same logic as EC's product-page quiz:
+     Windows, or a Pro/Max chip -> The Roam Set; base M1 to M4 -> The Mac-Ready Set.
+     OPEN QUESTION: the M4 MacBook Air may not need the adapter (supplier to confirm). -->
+<section class="quiz" id="quiz" aria-labelledby="quiz-title">
+  <svg class="star" style="width:min(40vw,380px);right:-10vw;bottom:-14vw;transform:rotate(14deg)" viewBox="0 0 100 100" aria-hidden="true"><path fill="#CE2E1F" d="M50 3l13.6 30.2 32.9 3.6-24.5 22.3 6.9 32.4L50 74.9 21.1 91.5 28 59.1 3.5 36.8l32.9-3.6z"/></svg>
+  <div class="wrap">
+    <div class="qz-head">
+      <div>
+        <span class="pill">quick quiz time</span>
+        <h2 class="display" id="quiz-title">Will it work with my laptop?</h2>
+        <p class="lede">Mac or Windows, every laptop's a little different. Two taps and we'll tell you exactly which set is yours.</p>
+      </div>
+      <button class="btn qz-toggle" id="qz-toggle" type="button" aria-expanded="false" aria-controls="qz-card">Take the quiz <span class="plus" aria-hidden="true">+</span></button>
+    </div>
+
+    <div class="qz-card" id="qz-card" hidden>
+      <h3>Which Roam Set are you?</h3>
+      <p class="sub">Start here, tap your answers and follow the arrows. Totally optional.</p>
+      <span class="qz-start" aria-hidden="true">Start</span>
+      <div class="qz-flow">
+        <div class="qz-bub"><b>Q1.</b><span>Mac or Windows?</span></div>
+        <div class="qz-tags" role="group" aria-label="Mac or Windows?">
+          <button class="qz-tag" type="button" data-q1="mac" aria-pressed="false" style="--r:-3deg">Mac</button>
+          <button class="qz-tag" type="button" data-q1="win" aria-pressed="false" style="--r:4deg">Windows</button>
+        </div>
+
+        <div class="qz-step" id="qz-q2" hidden>
+          <div class="qz-arrow on" aria-hidden="true"></div>
+          <div class="qz-bub"><b>Q2.</b><span>Which chip is in your Mac?</span><small>Apple menu &gt; About This Mac</small></div>
+          <div class="qz-tags" role="group" aria-label="Which chip is in your Mac?">
+            <button class="qz-tag" type="button" data-q2="base" aria-pressed="false" style="--r:-4deg">M1, M2, M3 or M4</button>
+            <button class="qz-tag" type="button" data-q2="pro" aria-pressed="false" style="--r:3deg">Pro or Max</button>
+            <button class="qz-tag" type="button" data-q2="unsure" aria-pressed="false" style="--r:-2deg">Not sure</button>
+          </div>
+          <p class="qz-tip" id="qz-tip" hidden>Tap the Apple in the top corner of your screen, then About This Mac. Your chip is listed next to "Chip", like "Apple M2" or "Apple M3 Pro".</p>
+        </div>
+
+        <div class="qz-step" id="qz-res" hidden>
+          <div class="qz-arrow on" aria-hidden="true"></div>
+          <div class="qz-results" aria-live="polite">
+            <div class="qz-res" data-set="roam"><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#CE2E1F" d="M50 3l13.6 30.2 32.9 3.6-24.5 22.3 6.9 32.4L50 74.9 21.1 91.5 28 59.1 3.5 36.8l32.9-3.6z"/></svg><span class="you">That's you!</span><h4>The Roam Set</h4><p>You're good to go! Both screens plug straight into your laptop over USB-C.</p></div>
+            <div class="qz-res mac" data-set="mac"><svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#CE2E1F" d="M50 3l13.6 30.2 32.9 3.6-24.5 22.3 6.9 32.4L50 74.9 21.1 91.5 28 59.1 3.5 36.8l32.9-3.6z"/></svg><span class="you">That's you!</span><h4>The Mac-Ready Set</h4><p>Hello, Mac girlie! Base M-chip Macs need a little adapter to run both screens, so it comes in your set.</p></div>
+          </div>
+          <div class="qz-end">
+            <button class="btn btn-maroon" type="button" data-open-signup>Join the High Flyers</button>
+            <button class="qz-again" type="button" id="qz-again">Start again</button>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -302,7 +400,7 @@ footer .fine{margin-top:28px;opacity:.85;font-size:.8rem}
       <details><summary>Can I turn the screens?</summary>
         <p>Yes. The arms swivel up to 235°, and each screen turns to portrait for scrolling feeds, long docs and content calendars.</p></details>
       <details><summary>What comes in the box?</summary>
-        <p>Roamee on the Halo Stand, a carry case, cables, a cleaning cloth and a quick-start guide.</p></details>
+        <p>Roamee on the Halo Stand, a carry bag, cables, a cleaning cloth and a quick-start guide.</p></details>
       <details><summary>When does it launch, and how much is it?</summary>
         <p>We're launching in 2027, once stock lands. High Flyers hear the price and the date first, and get a launch-only discount.</p></details>
       <details><summary>What if I don't love it?</summary>
@@ -475,6 +573,7 @@ async function klaviyo(path, body){
 function subscribe(first_name, email, source){
   const properties = {rg_waitlist_source: source, rg_referral_code: refCode(email)};
   const by = store.lget("rg_referred_by"); if (by) properties.rg_referred_by = by;
+  const set = store.lget("rg_set"); if (set) properties.rg_set = set;
   return klaviyo("subscriptions", {data:{type:"subscription",
     attributes:{custom_source:"Waitlist page: " + source,
       profile:{data:{type:"profile",attributes:{email, first_name, properties,
@@ -578,6 +677,36 @@ $("#copy-ref").addEventListener("click", async () => {
 });
 
 /* ---------- Exit intent (once per visit, never after joining) ---------- */
+/* ---------- Which Roam Set quiz ---------- */
+(() => {
+  const tog = $("#qz-toggle"), card = $("#qz-card"); if (!tog) return;
+  const q2 = $("#qz-q2"), res = $("#qz-res"), tip = $("#qz-tip");
+  tog.addEventListener("click", () => { const open = tog.getAttribute("aria-expanded") !== "true";
+    tog.setAttribute("aria-expanded", open); card.hidden = !open; if (open) $("[data-q1]", card).focus(); });
+  document.querySelectorAll('a[href="#quiz"]').forEach(a => a.addEventListener("click", () => { if (card.hidden) tog.click(); }));
+  const press = (sel, btn) => $$(sel, card).forEach(b => b.setAttribute("aria-pressed", b === btn));
+  function result(set){
+    res.hidden = false;
+    $$(".qz-res", card).forEach(r => r.classList.toggle("on", r.dataset.set === set));
+    const name = set === "mac" ? "Mac-Ready Set" : "Roam Set";
+    store.lset("rg_set", name);
+    if (person.email) klaviyo("profiles", {data:{type:"profile",attributes:{email:person.email, properties:{rg_set:name}}}}).catch(()=>{});
+    const r = res.getBoundingClientRect(); if (r.bottom > innerHeight) window.scrollBy({top: r.bottom - innerHeight + 24, behavior:"smooth"});
+  }
+  $$("[data-q1]", card).forEach(b => b.addEventListener("click", () => {
+    press("[data-q1]", b); press("[data-q2]", null); tip.hidden = true;
+    if (b.dataset.q1 === "mac"){ q2.hidden = false; res.hidden = true; }
+    else { q2.hidden = true; result("roam"); }
+  }));
+  $$("[data-q2]", card).forEach(b => b.addEventListener("click", () => {
+    press("[data-q2]", b);
+    if (b.dataset.q2 === "unsure"){ tip.hidden = false; res.hidden = true; return; }
+    tip.hidden = true; result(b.dataset.q2 === "base" ? "mac" : "roam");
+  }));
+  $("#qz-again").addEventListener("click", () => { press("[data-q1]", null); press("[data-q2]", null);
+    q2.hidden = true; res.hidden = true; tip.hidden = true; $("[data-q1]", card).focus(); });
+})();
+
 const exitEl = $("#exit");
 function maybeExit(){
   if (store.get("rg_exit_shown") || store.lget("rg_joined") || $(".overlay.open")) return;
