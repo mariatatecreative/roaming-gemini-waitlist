@@ -85,7 +85,10 @@ a{color:inherit}
 
 /* ---------- WHICH ROAM SET QUIZ (rough first pass; girly-mag flowchart page, nested) ---------- */
 .quiz{background:var(--maroon);color:var(--bubblegum);padding:clamp(56px,8vw,100px) 0;position:relative;overflow:hidden;overflow:clip}
-.quiz .pill{background:var(--bubblegum);color:var(--maroon);transform:rotate(-3deg);margin-bottom:14px}
+.qz-title{position:relative;display:inline-block;padding-bottom:2.3em}
+.quiz .qz-title h2{max-width:none;width:fit-content}
+/* accent line: Pixelify in a cream outline pill (13.1:1 on Maroon), angled off the bottom-right of the headline */
+.quiz .qz-tagline{position:absolute;right:-.4em;bottom:0;background:transparent;color:var(--cream);border:2px solid var(--cream);transform:rotate(-7deg);font-size:clamp(15px,1.5vw,24px);white-space:nowrap}
 .quiz h2{font-size:clamp(40px,6.4vw,92px);color:var(--bubblegum);max-width:15ch}
 .quiz .lede{max-width:48ch;font-size:1.1rem;margin:16px 0 0}
 .qz-head{display:flex;flex-wrap:wrap;gap:24px 40px;align-items:center;justify-content:space-between;position:relative;z-index:1}
@@ -338,8 +341,10 @@ footer .fine{margin-top:28px;opacity:.85;font-size:.8rem}
   <div class="wrap">
     <div class="qz-head">
       <div>
-        <span class="pill">quick quiz time</span>
-        <h2 class="display" id="quiz-title">Will it work with my laptop?</h2>
+        <div class="qz-title">
+          <h2 class="display" id="quiz-title">Will it work<br> with my laptop?</h2>
+          <span class="pill qz-tagline">quiz time baby</span>
+        </div>
         <p class="lede">Mac or Windows, every laptop's a little different. Two taps and we'll tell you exactly which set is yours.</p>
       </div>
       <button class="btn qz-toggle" id="qz-toggle" type="button" aria-expanded="false" aria-controls="qz-card">Take the quiz <span class="plus" aria-hidden="true">+</span></button>
