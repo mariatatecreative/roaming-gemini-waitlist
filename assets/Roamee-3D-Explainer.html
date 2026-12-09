@@ -144,6 +144,10 @@ const camera = new THREE.PerspectiveCamera(32, 1, 1, 2000);
 const controls = new THREE.OrbitControls(camera, renderer.domElement);
 controls.enableDamping = true; controls.target.set(0,11,2); controls.minDistance = 50; controls.maxDistance = 260;
 controls.maxPolarAngle = D(88);
+/* EMBED_SCROLL: inside a page (?embed=1) the mouse wheel / trackpad scrolls the page instead of zooming,
+   and on touch screens a one-finger up/down swipe scrolls the page while a sideways swipe spins the model. */
+const EMBED = P.get('embed') === '1';
+if (EMBED) { controls.enableZoom = false; controls.enablePan = false; }
 scene.add(new THREE.HemisphereLight(0xffffff,0x44100E,0.75));
 const sun = new THREE.DirectionalLight(0xffffff,0.7); sun.position.set(30,60,50); scene.add(sun);
 /* soft, low fill from behind so the back of the model (kickstand, arms, screen backs) shows its true colours;
@@ -461,6 +465,17 @@ function placeLabels(){
       const th = tip.offsetHeight || 90;
       if (y + 22 + th > h - 8) { tip.style.top = 'auto'; tip.style.bottom = '22px'; } else { tip.style.top = '22px'; tip.style.bottom = 'auto'; } }
   });
+  /* spread overlapping name tags: nudge a tag up or down until it clears the ones already placed */
+  const placed = [];
+  hotEls.map(h => h).filter(h => !h.el.classList.contains('hide')).sort((a, b) => a.el.offsetTop - b.el.offsetTop).forEach(({el}) => {
+    const txt = el.querySelector('.txt'); txt.style.transform = '';
+    if (getComputedStyle(txt).display === 'none') return;
+    const r0 = txt.getBoundingClientRect(), hit = r => placed.some(q => r.left < q.right + 4 && r.right > q.left - 4 && r.top < q.bottom + 3 && r.bottom > q.top - 3);
+    let off = 0;
+    for (const d of [0, 26, -26, 52, -52, 78]) { const r = {left:r0.left, right:r0.right, top:r0.top + d, bottom:r0.bottom + d}; if (!hit(r)) { off = d; break; } }
+    if (off) txt.style.transform = 'translateY(' + off + 'px)';
+    placed.push({left:r0.left, right:r0.right, top:r0.top + off, bottom:r0.bottom + off});
+  });
 }
 
 /* ---- views ---- */
@@ -530,6 +545,25 @@ pose(); requestAnimationFrame(tick);
     renderer.domElement.style.cursor = over ? 'pointer' : '';
   });
 }
+/* EMBED_SCROLL touch: OrbitControls never sees touches; sideways swipe spins, up/down scrolls the page */
+if (EMBED) {
+  stage.style.touchAction = 'pan-y'; renderer.domElement.style.touchAction = 'pan-y';
+  let t0 = null, mode = null;
+  const spin = dx => { const a = -dx / Math.max(200, stage.clientWidth) * Math.PI * 1.6;
+    const off = camera.position.clone().sub(controls.target); off.applyAxisAngle(new THREE.Vector3(0,1,0), a);
+    camera.position.copy(controls.target).add(off); controls.update(); };
+  let lastTap = 0;
+  stage.addEventListener('touchstart', e => { if (e.target !== renderer.domElement) return; e.stopPropagation();
+    if (e.touches.length === 1) { t0 = {x:e.touches[0].clientX, y:e.touches[0].clientY}; mode = null; } else t0 = null; }, {capture:true, passive:true});
+  stage.addEventListener('touchmove', e => { if (e.target !== renderer.domElement) return; e.stopPropagation(); if (!t0 || e.touches.length !== 1) return;
+    const x = e.touches[0].clientX, y = e.touches[0].clientY, dx = x - t0.x, dy = y - t0.y;
+    if (!mode && Math.hypot(dx, dy) > 8) mode = Math.abs(dx) > Math.abs(dy) ? 'spin' : 'scroll';
+    if (mode === 'spin') { if (e.cancelable) e.preventDefault(); spin(dx); t0 = {x, y}; } }, {capture:true, passive:false});
+  stage.addEventListener('touchend', e => { if (e.target !== renderer.domElement) return; e.stopPropagation();
+    if (mode === null && e.changedTouches.length === 1 && !e.touches.length) {
+      const now = Date.now(); if (now - lastTap < 300) { const p = e.changedTouches[0]; window.__roameeZoomAt && window.__roameeZoomAt(p.clientX, p.clientY, 0.7); lastTap = 0; } else lastTap = now; }
+    t0 = null; mode = null; }, {capture:true, passive:true});
+}
 /* maps-style double-click / double-tap zoom towards the point (waitlist page) */
 { const zoomAt = (cx, cy, k) => {
     const r = renderer.domElement.getBoundingClientRect(), m = new THREE.Vector2(((cx-r.left)/r.width)*2-1, -((cy-r.top)/r.height)*2+1);
@@ -543,6 +577,7 @@ pose(); requestAnimationFrame(tick);
   let lastTap = 0;
   renderer.domElement.addEventListener('touchend', e => { if (e.changedTouches.length !== 1 || e.touches.length) return;
     const now = Date.now(); if (now - lastTap < 300) { const p = e.changedTouches[0]; zoomAt(p.clientX, p.clientY, 0.7); lastTap = 0; } else lastTap = now; });
+  window.__roameeZoomAt = zoomAt;
   window.__roameeZoom = k => { const r = renderer.domElement.getBoundingClientRect(); zoomAt(r.left + r.width/2, r.top + r.height/2, k); };
 }
 /* embed: show the step caption over the model while the set-up / pack-away demo plays (waitlist page) */

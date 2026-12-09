@@ -50,7 +50,10 @@ a{color:inherit}
 .hero-photo{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 88%}
 .hero-inner{position:relative;z-index:2;padding:96px var(--gutter) 0;max-width:1440px;margin:0 auto}
 .hero h1{font-size:clamp(42px,6vw,120px);color:var(--maroon);max-width:16ch}
-.hero .pill{background:var(--maroon);color:var(--bubblegum);margin-bottom:14px;transform:rotate(-3deg)}
+.hero-head{position:relative;display:inline-block;padding-bottom:2.3em}
+.hero h1{width:fit-content;max-width:none}
+/* tagline: Pixelify in a clean outline pill, angled off the bottom-right of the headline. Maroon on the light wall. */
+.hero .hero-tag{position:absolute;right:-.4em;bottom:0;background:transparent;color:var(--maroon);border:2px solid var(--maroon);transform:rotate(-7deg);font-size:clamp(15px,1.5vw,24px);white-space:nowrap}
 .hero-cta{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:22px}
 .btn-outline{background:transparent;color:var(--maroon);box-shadow:inset 0 0 0 2px var(--maroon)}
 .btn-deep{background:var(--deep-cherry);color:var(--bubblegum)}
@@ -264,11 +267,9 @@ footer .fine{margin-top:28px;opacity:.85;font-size:.8rem}
   <img class="hero-photo" src="assets/img/hero-shenea-v2.jpg" width="1344" height="1096" alt="Shenea in a pink suit and star sunglasses, on a red phone beside a laptop with Roamee's two extra screens">
 
   <div class="hero-inner">
-    <span class="pill">tech.out.for.the.girls</span>
-    <h1 class="display">For the productive girlies</h1>
-    <div class="hero-cta">
-      <a class="btn btn-maroon" href="#roamee">See how it works</a>
-      <button class="btn btn-deep" data-open-signup>Join the waitlist</button>
+    <div class="hero-head">
+      <h1 class="display">For the<br> productive<br> girlies</h1>
+      <span class="pill hero-tag">tech.out.for.the.girls</span>
     </div>
   </div>
 </header>
