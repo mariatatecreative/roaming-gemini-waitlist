@@ -417,8 +417,8 @@ footer .fine{margin-top:28px;opacity:.85;font-size:.8rem}
    Never put a PRIVATE key (starts with pk_) here.
    ===================================================================== */
 const CONFIG = {
-  KLAVIYO_PUBLIC_KEY: "",          // e.g. "AbC123"
-  KLAVIYO_LIST_ID: "",             // the High Flyers waitlist list id
+  KLAVIYO_PUBLIC_KEY: "VjYUz2",    // Roaming Gemini Klaviyo public key (Site ID)
+  KLAVIYO_LIST_ID: "Wm8utd",       // "Pre-Launch List"
   SITE_URL: "https://roaminggemini.com.au",
   INSTAGRAM_URL: "",               // e.g. "https://instagram.com/<handle>"
   TIKTOK_URL: ""                   // e.g. "https://tiktok.com/@<handle>"
@@ -465,7 +465,7 @@ if (incomingRef) store.lset("rg_referred_by", incomingRef.slice(0,20));
 
 /* ---------- Klaviyo (client-side APIs, public key only) ---------- */
 const KL = "https://a.klaviyo.com/client";
-const HEADERS = {"Content-Type":"application/vnd.api+json","revision":"2024-10-15"};
+const HEADERS = {"Content-Type":"application/vnd.api+json","revision":"2026-10-15"};
 async function klaviyo(path, body){
   if (DEMO){ console.info("[demo] would send to Klaviyo", path, body); await new Promise(r=>setTimeout(r,400)); return; }
   const res = await fetch(`${KL}/${path}/?company_id=${encodeURIComponent(CONFIG.KLAVIYO_PUBLIC_KEY)}`,
