@@ -60,11 +60,12 @@ a{color:inherit}
 /* Wide, short screens: the photo is sized to the hero's height and sits right, so Roamee stays clear of the
    headline. The wall to its left is a matching gradient; the headline shrinks to fit the space beside the product. */
 @media (min-width:701px) and (min-aspect-ratio:5/4){
-  .hero{background:linear-gradient(90deg,#cfcec9 0%,#d9d8d3 100%)}
-  .hero-photo{left:auto;right:0;width:auto;height:100%;max-width:none;object-fit:cover;
+  /* --k: photo height vs hero. Above 100% crops empty wall off the top so the desk scene is bigger. */
+  .hero{--k:122%;background:linear-gradient(90deg,#cfcec9 0%,#d9d8d3 100%)}
+  .hero-photo{left:auto;right:0;top:auto;bottom:0;width:auto;height:var(--k);max-width:none;object-fit:cover;
     -webkit-mask-image:linear-gradient(90deg,transparent 0,transparent 4%,#000 22%);mask-image:linear-gradient(90deg,transparent 0,transparent 4%,#000 22%)}
   .hero-inner{max-width:none;margin:0}
-  .hero h1{font-size:clamp(40px,min(6vw,max(calc((100vw - 102svh - 110px) / 8),calc((52svh - 250px) / 2.58))),120px)}
+  .hero h1{font-size:clamp(40px,min(6vw,max(calc((100vw - 124svh - 90px) / 8.1),calc((41svh - 175px) / 2.58))),120px)}
 }
 @media (max-width:700px){.hero-photo{object-position:60% 100%}.hero h1{font-size:clamp(38px,11vw,64px)}.hero-inner{padding-top:84px}}
 
