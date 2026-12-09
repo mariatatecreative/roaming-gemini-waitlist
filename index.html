@@ -401,7 +401,7 @@ footer .fine{margin-top:28px;opacity:.85;font-size:.8rem}
   <div class="wrap">
     <div class="eyebrow">The waitlist</div>
     <h2 class="display" id="hf-title">Welcome to the High Flyers</h2>
-    <p class="lede">Our VIP club for the girls who get their tech out with confidence. Grab your seat, answer five quick questions about how you work, and you're in.</p>
+    <p class="lede">Our VIP club for the girls who get their tech out with confidence. Grab your seat, answer six quick questions about how you work, and you're in.</p>
 
     <div class="perks">
       <div class="perk"><div class="num">01</div><h3>A launch-only discount</h3><p>High Flyers get a discount at launch that the public won't.</p></div>
@@ -411,7 +411,7 @@ footer .fine{margin-top:28px;opacity:.85;font-size:.8rem}
 
     <div class="steps">
       <div class="step"><b>Grab your seat</b>Pop in your name and email.</div>
-      <div class="step"><b>Check in</b>Answer five quick questions. It takes about a minute.</div>
+      <div class="step"><b>Check in</b>Answer six quick questions. It takes about a minute.</div>
       <div class="step"><b>Board first</b>We'll email your discount and early access before launch.</div>
     </div>
 
@@ -442,7 +442,7 @@ footer .fine{margin-top:28px;opacity:.85;font-size:.8rem}
       <details><summary>What if I don't love it?</summary>
         <p>Every Roamee comes with The 30-Day Roam Test: try it for 30 days, and if it's not for you, send it back for a refund. That's on top of your rights under Australian Consumer Law. Full terms at launch.</p></details>
       <details><summary>What's a High Flyer?</summary>
-        <p>Our waitlist VIP club. Join with your email, answer five quick questions, and you'll get your VIP week (first access about a week before everyone else) plus a launch-only discount. Your answers help us build Roamee around how you actually work.</p></details>
+        <p>Our waitlist VIP club. Join with your email, answer six quick questions, and you'll get your VIP week (first access about a week before everyone else) plus a launch-only discount. Your answers help us build Roamee around how you actually work.</p></details>
       <details><summary>Will you spam me?</summary>
         <p>Never spam, just the good stuff: launch updates, behind the scenes, your early access and your discount. Unsubscribe anytime.</p></details>
     </div>
@@ -562,16 +562,18 @@ const DEMO = !CONFIG.KLAVIYO_PUBLIC_KEY || !CONFIG.KLAVIYO_LIST_ID;
 /* ---------- Check-in survey (Priestley-style: situation, obstacle, outcome) ---------- */
 const QUESTIONS = [
   {key:"rg_work_type", title:"What do you do for work?", help:"Pick the closest.", type:"radio",
-   options:["Freelancer or self-employed","Remote or hybrid employee","Small business owner","Student","Something else"]},
+   options:["Freelancer or self-employed","Work from home (remote or hybrid)","Small business owner","Student","Something else"]},
   {key:"rg_work_spots", title:"Where do you get most of your work done?", help:"Pick all that apply.", type:"check",
-   options:["Cafés","Kitchen bench or home desk","The couch","Hotels and travel","Co-working space or office"]},
+   options:["Cafés","Kitchen bench or home desk","The couch","In bed","Hotels and travel","Co-working space or office"]},
   {key:"rg_laptop", title:"What laptop are you on?", help:"So we can make sure Roamee fits your setup.", type:"radio",
    options:["MacBook Air","MacBook Pro","Windows laptop","Not sure"]},
-  {key:"rg_pain", title:"What's the most annoying part of working on one screen?", help:"Be honest, we've all been there.", type:"radio",
-   options:["Flipping between tabs and windows","Can't see the brief and the work at once","Squinting at a tiny screen","Getting less done than I want","Something else"],
+  {key:"rg_pain", title:"What's the worst part of working on only one screen?", help:"Pick the one that hits hardest.", type:"radio",
+   options:["My focus. Clicking around pulls me off task","Time lost flipping between tabs and windows","Brain fog from holding it all in my head","I can't see the brief and the work at once","I get less done than I want to","Something else"],
    other:"rg_pain_other"},
   {key:"rg_socials", title:"Where do you hang out online?", help:"Pick all that apply.", type:"check",
-   options:["Instagram","TikTok","YouTube","Pinterest","None of these"],
+   options:["Instagram","TikTok","YouTube","Pinterest","Reddit","LinkedIn","None of these"]},
+  {key:"rg_goal", title:"What's your number 1 goal with a bigger setup?", help:"Pick the one that matters most.", type:"radio",
+   options:["Get more done in less time","Stay focused, with less mental clutter","Work anywhere without compromise","Look and feel more pro on client calls"],
    extra:{key:"rg_anything_else", label:"Anything you'd love us to know? (optional)"}}
 ];
 

@@ -18,12 +18,12 @@ Until the key and list are set, the page runs in preview mode and saves nothing.
 
 ## What Klaviyo receives
 1. On "Grab your seat": email + first name, subscribed to the list (source "Waitlist page: main" or "exit pop-up"), plus `rg_referral_code` and `rg_referred_by` if they came from a friend's link.
-2. On finishing the check-in: profile properties `rg_work_type`, `rg_work_spots`, `rg_laptop`, `rg_pain`, `rg_pain_other`, `rg_socials`, `rg_anything_else`, `rg_high_flyer: true`, and an event "Completed High Flyers Check-in".
+2. On finishing the check-in: profile properties `rg_work_type`, `rg_work_spots`, `rg_laptop`, `rg_pain`, `rg_pain_other`, `rg_socials`, `rg_goal`, `rg_anything_else`, `rg_high_flyer: true`, and an event "Completed High Flyers Check-in".
 Use these for segments (e.g. Mac users get the Mac-Ready Set email) and the welcome flow.
 
 ## The Priestley approach, and how it's used here
 Daniel Priestley (Oversubscribed, Scorecard Marketing): build demand before launch with a waitlist, make access feel limited and earned, and ask a few questions that tell you who each person is (current situation, what they want, what's in the way, preferred solution, anything else). The answers segment the list and show who is warmest, and you sell to the warmest first at launch.
-Here: email first (so we never lose the lead), then five one-tap questions that "check you in" as a High Flyer: work type, where she works, laptop, biggest one-screen pain, which socials, plus an optional "anything you'd love us to know".
+Here: email first (so we never lose the lead), then six one-tap questions that "check you in" as a High Flyer: work type, where she works, laptop, biggest one-screen pain, which socials, number 1 goal with a bigger setup, plus an optional "anything you'd love us to know".
 
 ## Referral and points leaderboard
 Not built in v1. Every High Flyer gets a share link (`/?ref=code`) and Klaviyo records who referred whom, so referrals can be counted later. For a live leaderboard with points, the simplest add-on is Viral Loops (or GrowSurf), which syncs with Klaviyo. Points for following on IG/TikTok can't be checked automatically, so they'd be honour-system.
