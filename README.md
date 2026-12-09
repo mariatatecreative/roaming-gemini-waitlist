@@ -6,7 +6,7 @@ Preview: https://claude.ai/artifact/EY2sfMH9P7XPkbBaYkenQ7
 
 ## Files
 - `index.html`: the whole page (hero, High Flyers offer, Meet Roamee, FAQs, final call to action, sign-up and survey pop-up, exit-intent pop-up).
-- `assets/roamee-3d.html`: copy of the 3D model from the "Illustrate the Roamee setup for the box" thread, loaded with `?embed=1`. Edit hotspot text in its `HOTSPOTS` array.
+- `assets/Roamee-3D-Explainer.html`: the "How Roamee works" section, Shenea's 3D explainer (source of truth, https://claude.ai/artifact/H8Qmx87JTdUZy99wBxcv48), loaded with `?embed=1`. Only change from her version: "carry case" is now "carry bag". Edit hotspot text in its `HOTSPOTS` array.
 - `assets/img/hero-shenea.jpg`: **add this**. Shenea in the pink suit, about 2400px wide. The page shows a placeholder until it exists.
 - `CNAME`: tells GitHub Pages the custom domain.
 
